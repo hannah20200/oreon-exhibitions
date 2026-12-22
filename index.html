@@ -1,0 +1,3283 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>OREON 전시·학회 일정</title>
+<meta name="robots" content="noindex">
+<script>try { if (localStorage.getItem("expo-theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+  /* One dark palette: near-black canvas, charcoal cards with hairline borders, a lavender
+     accent, and pink / orange / green for status. */
+  :root {
+    --bg: #0B0B10;
+    --surface: #15151C;
+    --surface-alt: #1C1C25;
+    --border: #272731;
+    --ink: #F3F3F7;
+    --ink-muted: #A3A3B2;
+    --ink-faint: #6F6F7E;
+    --accent: #A99BFF;
+    --accent-strong: #C4BAFF;
+    --accent-soft: #252040;
+    --on-accent: #17122E;
+    --intl: #B7ACFF;
+    --intl-soft: #231F3A;
+    --domestic: #7FDDB5;
+    --domestic-soft: #15291F;
+    --success: #4ADE9B;
+    --success-soft: #11291E;
+    --warn: #FFB067;
+    --warn-soft: #33220F;
+    --urgent: #FF6F8E;
+    --urgent-soft: #2E1620;
+    --sheet-track: #101016;
+    --sheet-active: #282833;
+    --glow: rgba(137, 112, 255, 0.24);
+    --rail-bg: #111118;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-panel: 0 1px 2px rgba(0, 0, 0, 0.2), 0 12px 32px -16px rgba(0, 0, 0, 0.35);
+    --shadow-bar: 0 10px 24px -20px rgba(0, 0, 0, 0.7);
+    color-scheme: dark;
+  }
+  /* The same system in light: soft grey canvas, white cards, a deeper lavender for contrast. */
+  :root[data-theme="light"] {
+    --bg: #F5F5F8;
+    --surface: #FFFFFF;
+    --surface-alt: #F4F4F8;
+    --border: #E5E5EC;
+    --ink: #16161D;
+    --ink-muted: #5F5F6E;
+    --ink-faint: #9C9CAB;
+    --accent: #7B6CF6;
+    --accent-strong: #5B4BD8;
+    --accent-soft: #EFECFF;
+    --on-accent: #FFFFFF;
+    --intl: #6453E0;
+    --intl-soft: #EFECFF;
+    --domestic: #178A5E;
+    --domestic-soft: #E2F4EB;
+    --success: #1C9A64;
+    --success-soft: #E0F4EA;
+    --warn: #BD6A12;
+    --warn-soft: #FDF0E1;
+    --urgent: #D3345A;
+    --urgent-soft: #FCE9EE;
+    --sheet-track: #EBEBF1;
+    --sheet-active: #FFFFFF;
+    --glow: rgba(123, 108, 246, 0.13);
+    --rail-bg: #FFFFFF;
+    --shadow-sm: 0 1px 2px rgba(22, 22, 40, 0.1);
+    --shadow-panel: 0 1px 2px rgba(22, 22, 40, 0.04), 0 12px 32px -16px rgba(22, 22, 40, 0.12);
+    --shadow-bar: 0 10px 24px -20px rgba(22, 22, 40, 0.35);
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+  b, strong { font-weight: 600; }
+  [hidden] { display: none !important; }
+  body {
+    background: radial-gradient(900px 440px at 82% -160px, var(--glow), transparent 70%) no-repeat, var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+  }
+  .page {
+    container: page / inline-size;
+    min-width: 0;
+    max-width: 1400px;
+    padding: 26px 28px 40px;
+  }
+  @media (max-width: 560px) { .page { padding: 16px 16px 32px; } }
+
+  /* App shell: a dark event-list rail on the left, a light workspace on the right */
+  body { margin: 0; }
+  .app { display: grid; grid-template-columns: 380px minmax(0, 1fr); align-items: start; min-height: 100vh; }
+  .side-rail {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 22px 18px 24px;
+    background: var(--rail-bg);
+    box-shadow: inset -1px 0 0 var(--border);
+    color: var(--ink);
+  }
+  html { scroll-padding-top: 12px; }
+  .page { overflow-anchor: none; }
+
+  .side-panel-tools { display: flex; align-items: center; gap: 10px; margin: 10px 0 16px; }
+  /* Team sheets: a sticky segmented switch, so either team's sheet stays one click away
+     however far down a long checklist or form you scroll. */
+  .sheet-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: -26px -28px 22px;
+    padding: 16px 28px 14px;
+    background: transparent;
+    transition: box-shadow 0.2s, background 0.2s;
+  }
+  .sheet-bar.stuck { background: var(--bg); box-shadow: 0 1px 0 var(--border), var(--shadow-bar); }
+  .sheet-tabs {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 13px;
+    background: var(--sheet-track);
+  }
+  .sheet-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px 9px 13px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--ink-muted);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+  }
+  .sheet-tab:hover { color: var(--ink); }
+  .sheet-tab.active {
+    background: var(--sheet-active);
+    color: var(--ink);
+    box-shadow: var(--shadow-sm), 0 0 0 1px color-mix(in srgb, var(--border) 70%, transparent);
+  }
+  .sheet-icon { width: 17px; height: 17px; flex: none; color: var(--ink-faint); transition: color 0.15s; }
+  .sheet-tab:hover .sheet-icon { color: var(--ink-muted); }
+  .sheet-tab.active .sheet-icon { color: var(--accent); }
+  .sheet-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 560px) {
+    .sheet-bar { margin: -16px -16px 16px; padding: 10px 16px 8px; }
+    .sheet-bar { gap: 8px; }
+    .sheet-tabs { display: flex; flex: 1 1 auto; min-width: 0; }
+    .lang-toggle { padding: 8px 11px; font-size: 12.5px; }
+    .icon-btn { width: 34px; height: 34px; }
+    .lang-icon { display: none; }
+    .sheet-tab { flex: 1 1 auto; min-width: 0; justify-content: center; gap: 6px; padding: 8px 6px; font-size: 13px; }
+    .sheet-icon { display: none; }
+    .sheet-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  }
+  .lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex: none;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 9px 15px 9px 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .lang-toggle:hover { color: var(--ink); border-color: var(--accent); }
+  .lang-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .lang-icon { width: 16px; height: 16px; color: var(--accent); }
+  .top-tools { display: flex; align-items: center; gap: 8px; flex: none; }
+  .icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .icon-btn:hover { color: var(--ink); border-color: var(--accent); }
+  .icon-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .theme-icon { width: 17px; height: 17px; }
+  /* Shows where a click takes you: the sun in dark mode, the moon in light mode. */
+  :root[data-theme="light"] .theme-icon.sun, :root:not([data-theme="light"]) .theme-icon.moon { display: none; }
+  .save-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+  .save-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--success); }
+  .save-status.pending::before { background: var(--warn); }
+  .save-status.local::before { background: var(--ink-faint); }
+  .save-status.error::before { background: var(--urgent); }
+
+  /* Narrow screens: the rail stops pinning full-height and the tabs stay a plain sticky strip. */
+  @media (max-width: 1020px) {
+    .app { display: block; }
+    .side-rail { position: static; height: auto; max-height: 46vh; }
+    /* Stacked, the list comes first, so the language toggle moves to its header's right end. */
+    .side-panel-head { flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+    .side-panel-title { flex: 1 1 0; min-width: 0; }
+    .side-panel-sub { order: 3; flex-basis: 100%; }
+  }
+  @media (max-width: 560px) {
+    .side-rail { padding: 16px 14px 18px; }
+  }
+
+  /* Next actions */
+  .next-actions {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .next-actions-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 0 4px;
+  }
+  .next-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    font-family: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    text-align: left;
+    cursor: pointer;
+  }
+  .next-toggle .next-actions-title { margin: 0; font-size: 14px; white-space: nowrap; }
+  .next-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+  .next-summary { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; min-width: 0; }
+  .next-sum {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    background: var(--surface-alt);
+    border-radius: 999px;
+    padding: 1px 8px;
+    box-shadow: inset 0 0 0 1px var(--border);
+    white-space: nowrap;
+  }
+  .next-sum.late { color: var(--urgent); background: var(--urgent-soft); box-shadow: none; }
+  .next-chev { flex-shrink: 0; color: var(--ink-muted); transition: transform 0.2s ease; }
+  .next-toggle[aria-expanded="false"] .next-chev { transform: rotate(-90deg); }
+  @media (prefers-reduced-motion: reduce) { .next-chev, .rg-ended-chev { transition: none; } }
+  .next-body { margin-top: 10px; }
+  .next-actions.is-collapsed { padding-block: 12px; }
+  .next-actions-sub {
+    font-size: 11px;
+    color: var(--ink-faint);
+    margin: 0 0 10px;
+  }
+  .next-actions-empty {
+    font-size: 12.5px;
+    color: var(--ink-faint);
+    padding: 4px 0;
+  }
+  .next-action-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 6px;
+    margin: 0 -6px;
+    border-bottom: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .next-action-row:last-child { border-bottom: none; }
+  .next-action-row:hover { background: var(--surface-alt); }
+  .next-action-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .next-action-basis {
+    flex-shrink: 0;
+    font-size: 11px;
+    color: var(--ink-faint);
+    white-space: nowrap;
+  }
+  .next-action-text strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* Two-column layout */
+  /* .side-panel now lives inside the dark .side-rail (its own scroll container), so it
+     needs no card chrome or sticky offset of its own. */
+  .side-panel { padding: 0; }
+  .side-panel-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+  }
+  .side-panel-sub {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+  #side-list { overflow: hidden; }
+  /* A plain list, one line per exhibition — not a grid of boxes. */
+  .side-item {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 11px 6px 11px 10px;
+    border-bottom: 1px solid var(--border);
+    border-left: 3px solid var(--month-color, transparent);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .side-item:hover { background: var(--surface-alt); }
+  .side-item.active { background: var(--accent-soft); }
+  .side-item.active .side-name { color: var(--accent-strong); }
+  .side-item .dday { flex-shrink: 0; }
+
+  .side-month {
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--ink-faint);
+    margin: 15px 0 5px;
+    padding-left: 2px;
+  }
+  .side-month.is-first { margin-top: 0; }
+  .side-item:focus-visible, .next-action-row:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+  .side-state {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 1px 7px;
+    border-radius: 999px;
+    margin-left: 4px;
+    vertical-align: 1px;
+  }
+  .side-state.risk { background: var(--warn-soft); color: var(--warn); }
+  .side-state.late { background: var(--urgent-soft); color: var(--urgent); }
+  .side-state.done { background: var(--success-soft); color: var(--success); }
+
+  .ring-track { fill: none; stroke: var(--border); stroke-width: 4; }
+  .ring-fill { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; transition: stroke-dashoffset 0.3s ease; }
+  .ring.done .ring-fill { stroke: var(--success); }
+  .ring.risk .ring-fill { stroke: var(--warn); }
+  .ring.risk .ring-track { stroke: var(--warn-soft); }
+  .ring.late .ring-fill { stroke: var(--urgent); }
+  .ring.late .ring-track { stroke: var(--urgent-soft); }
+  .ring-text {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 9px;
+    font-weight: 600;
+    fill: var(--ink);
+  }
+  .side-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .side-date {
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-muted);
+    margin: 0;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .main-panel { min-width: 0; container: main / inline-size; }
+
+  /* Year segmented tabs (in the timeline panel header) */
+  .seg {
+    display: flex;
+    padding: 3px;
+    gap: 2px;
+    background: var(--sheet-track);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 12px;
+  }
+  .seg-btn {
+    flex: 1;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    background: transparent;
+    border: 0;
+    border-radius: 7px;
+    padding: 6px 0;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+  }
+  .seg-btn:hover { color: var(--ink); }
+  .seg-btn.active {
+    background: var(--sheet-active);
+    color: var(--ink);
+    box-shadow: var(--shadow-sm), 0 0 0 1px var(--border);
+  }
+  .seg-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .side-panel-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .side-panel .seg { margin-bottom: 14px; }
+  .side-panel .seg-btn { font-size: 14px; padding: 9px 0; }
+
+  .dday {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    padding: 2px 8px;
+    border-radius: 7px;
+    background: var(--surface-alt);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .dday.urgent { background: var(--urgent-soft); color: var(--urgent); border-color: transparent; }
+  .dday.soon { background: var(--accent-soft); color: var(--accent-strong); border-color: transparent; }
+
+  .tag { font-weight: 600; }
+  .tag.domestic { color: var(--domestic); }
+  .tag.international { color: var(--intl); }
+  .tag.confirmed { color: var(--success); }
+  .tag.review { color: var(--warn); }
+  .tag.ended { color: var(--ink-faint); }
+  .task-input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+  }
+  .task-box {
+    width: 12px;
+    height: 12px;
+    border: 1.5px solid var(--ink-faint);
+    border-radius: 3px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .task-input:checked ~ .task-box { background: var(--success); border-color: var(--success); }
+  .task-input:checked ~ .task-box::after { content: "✓"; color: var(--bg); font-size: 8px; line-height: 1; }
+  .task-input:checked ~ .task-label { text-decoration: line-through; color: var(--ink-faint); }
+  .task-input:focus-visible ~ .task-box { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .as-of {
+    font-size: 11px;
+    color: var(--ink-faint);
+    margin-top: 16px;
+    text-align: center;
+  }
+
+  /* Detail (selected item) view */
+  .detail-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 30px;
+    box-shadow: var(--shadow-panel);
+  }
+  .detail-head {
+    margin-bottom: 24px;
+    padding-bottom: 26px;
+    border-bottom: 1px solid var(--border);
+  }
+  .detail-head-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .detail-head-main { flex: 1; min-width: 0; }
+  .detail-ring { flex-shrink: 0; }
+  .detail-ring .ring-text { font-size: 9px; }
+  .detail-name {
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+  .detail-section-count {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    margin-left: 4px;
+  }
+  .detail-section-hint {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--ink-muted);
+    margin: -4px 0 12px;
+  }
+  .detail-meta.ev-meta { gap: 6px 0; font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .ev-meta .dday { margin-right: 12px; }
+  .ev-meta .meta-item + .meta-item { margin-left: 12px; padding-left: 12px; border-left: 1px solid var(--border); }
+  .ev-meta .side-state { margin-left: 10px; }
+  .panel-box { container: detail / inline-size; }
+  /* Narrow: one fact per line instead of dividers that would start a wrapped line */
+  @container detail (max-width: 640px) {
+    .ev-meta .meta-item + .meta-item { flex-basis: 100%; margin-left: 0; padding-left: 0; border-left: 0; }
+  }
+  .meta-soft { color: var(--ink-muted); }
+  .meta-icon { width: 14px; height: 14px; flex-shrink: 0; opacity: 0.7; vertical-align: -2px; }
+  .meta-icon-item { display: inline-flex; align-items: center; gap: 5px; }
+  .ev-meta .tag + .tag::before { content: " · "; color: var(--ink-faint); font-weight: 400; }
+  .detail-meta {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin: 0;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .booth-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 8px;
+    margin-top: 18px;
+    padding: 14px 18px;
+    background: var(--surface-alt);
+    border-radius: 12px;
+    font-size: 13px;
+  }
+  .booth-pill { display: inline-flex; align-items: baseline; gap: 6px; }
+  .booth-pill + .booth-pill { margin-left: 14px; padding-left: 14px; border-left: 1px solid var(--border); }
+  .booth-pill-label { color: var(--ink-muted); font-weight: 500; font-size: 12px; }
+  .booth-pill b { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+  .booth-pill.empty {
+    padding: 3px 10px;
+    margin-left: 10px;
+    border-left: 0;
+    border-radius: 999px;
+    background: var(--urgent-soft);
+  }
+  .booth-pill.empty .booth-pill-label { color: var(--urgent); font-weight: 600; font-size: 12px; }
+  .booth-pill.empty + .booth-pill { margin-left: 10px; border-left: 0; }
+  @container detail (max-width: 640px) {
+    .booth-pill + .booth-pill { flex-basis: 100%; margin-left: 0; padding-left: 0; border-left: 0; }
+    .booth-pill.empty,
+    .booth-pill.empty + .booth-pill { margin-left: 0; }
+  }
+  .detail-meta-row {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin: 10px 0 0;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .detail-meta-row b { color: var(--ink); font-weight: 600; }
+  .detail-section { margin-bottom: 36px; }
+  .detail-section:last-child { margin-bottom: 0; }
+  .detail-section-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 12px;
+  }
+  .task-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .due-chip {
+    display: inline-block;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    padding: 0 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .due-chip.far { background: var(--surface-alt); color: var(--ink-muted); box-shadow: inset 0 0 0 1px var(--border); }
+  .due-chip.near { background: var(--warn-soft); color: var(--warn); }
+  .due-chip.today { background: var(--urgent-soft); color: var(--urgent); }
+  .due-chip.late { font-family: inherit; background: var(--urgent-soft); color: var(--urgent); }
+  .task-input:checked ~ .task-text .task-label { text-decoration: line-through; color: var(--ink-faint); }
+  /* 전시 전 / 전시 후 checklist: two aligned tables side by side when there is room */
+  .phase-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+    gap: 22px 26px;
+    align-items: start;
+  }
+  .phase-col { min-width: 0; }
+  .task-table {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .task-row { position: relative; border-top: 1px solid var(--border); }
+  .task-row:first-child { border-top: 0; }
+  .task-row.is-late { background: var(--urgent-soft); }
+  .task-row.has-attach .task-row-main { padding-right: 42px; }
+  .task-row-main {
+    position: relative;
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr) auto 64px;
+    align-items: center;
+    column-gap: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+  }
+  .task-row-main:hover { background: var(--surface-alt); }
+  .task-row.is-late .task-row-main:hover { background: transparent; }
+  .task-row .task-box { width: 18px; height: 18px; border-radius: 5px; }
+  .task-row .task-input:checked ~ .task-box::after { font-size: 11px; }
+  .task-row .task-text { gap: 2px; }
+  .task-row .task-label { font-size: 14.5px; font-weight: 600; color: var(--ink); line-height: 1.35; word-break: keep-all; }
+  .task-date {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .task-date.none { font-size: 12.5px; font-weight: 600; color: var(--warn); }
+  .task-row.is-late .task-date { color: var(--urgent); font-weight: 600; }
+  .task-status { display: flex; align-items: center; gap: 6px; justify-content: flex-end; }
+  .task-done-mark {
+    display: inline-block;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    padding: 0 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+    background: var(--success-soft);
+    color: var(--success);
+  }
+  .task-row.is-done .task-label,
+  .task-row.is-done .task-date { color: var(--ink-faint); font-weight: 500; }
+  .task-row .task-input:checked ~ .task-text .task-label { text-decoration: none; }
+  .task-images { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 14px 10px 44px; }
+  @media (max-width: 560px) {
+    /* Phone: name + status on the first line, date + rule underneath */
+    .task-row-main { grid-template-columns: 18px auto minmax(0, 1fr) auto; row-gap: 3px; column-gap: 10px; padding: 12px; }
+    .task-row .task-text { display: contents; }
+    .task-row .task-box { grid-row: 1 / span 2; grid-column: 1; }
+    .task-row .task-label { grid-row: 1; grid-column: 2 / 4; }
+    .task-row .task-status { grid-row: 1; grid-column: 4; }
+    .task-row .task-date { grid-row: 2; grid-column: 2; text-align: left; font-size: 12.5px; }
+    .task-images { padding: 0 12px 10px 40px; }
+    .task-row.has-attach .task-row-main { padding-right: 38px; }
+  }
+  .task-images.is-drop { outline: 2px dashed var(--accent); outline-offset: 4px; background: var(--accent-soft); }
+  .img-thumb {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--surface);
+    cursor: zoom-in;
+    flex-shrink: 0;
+  }
+  .img-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .img-thumb.is-broken { display: inline-flex; align-items: center; justify-content: center; background: var(--surface-alt); }
+  .img-thumb.is-broken img { display: none; }
+  .img-thumb.is-broken::after { content: "불러올 수 없음"; font-size: 11px; font-weight: 500; color: var(--ink-faint); padding: 4px; text-align: center; }
+  :root[data-lang="en"] .img-thumb.is-broken::after { content: "Can't load"; }
+  .img-viewer.is-broken .img-viewer-img { display: none; }
+  .img-viewer.is-broken .img-viewer-head::after { content: "이미지를 불러올 수 없어요. 삭제된 파일일 수 있어요."; flex-basis: 100%; font-size: 13px; color: var(--ink-muted); }
+  :root[data-lang="en"] .img-viewer.is-broken .img-viewer-head::after { content: "Can't load this image. It may have been deleted."; }
+  .img-thumb:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .img-uploading {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    cursor: progress;
+    animation: img-pulse 1.2s ease-in-out infinite;
+  }
+  @keyframes img-pulse { 50% { opacity: 0.45; } }
+  @media (prefers-reduced-motion: reduce) { .img-uploading { animation: none; } }
+  .img-add {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    color: var(--ink-faint);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .img-add svg { width: 16px; height: 16px; }
+  .img-add:hover { color: var(--accent-strong); border-color: var(--accent); background: var(--accent-soft); }
+  .img-add:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .img-add input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  /* Sits inline on a task row that has no attachments yet, instead of costing a whole extra row. */
+  .img-add-inline {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    width: 26px;
+    height: 26px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ink-faint);
+  }
+  .img-add-inline svg { width: 14px; height: 14px; }
+  .img-add-inline:hover { color: var(--accent-strong); background: var(--accent-soft); border-color: transparent; }
+  .img-viewer {
+    max-width: min(92vw, 1100px);
+    max-height: 92vh;
+    padding: 14px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  }
+  .img-viewer::backdrop { background: rgba(10, 16, 30, 0.72); }
+  .img-viewer-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+  .img-viewer-name { font-size: 13.5px; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+  .img-viewer-actions { display: flex; align-items: center; gap: 8px; }
+  .img-viewer-actions .dl-del { padding: 7px 12px; }
+  .img-viewer-open { font-size: 12.5px; font-weight: 600; color: var(--accent-strong); }
+  .img-viewer-img { display: block; max-width: 100%; max-height: calc(92vh - 90px); margin: 0 auto; border-radius: 8px; object-fit: contain; }
+
+  /* Shared-sheet task list */
+  .sheet-list {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .sheet-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sheet-row:last-child { border-bottom: none; }
+  .sheet-row.is-mine { background: var(--surface-alt); box-shadow: inset 3px 0 0 var(--accent); }
+  .sheet-date {
+    flex-shrink: 0;
+    width: 64px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .sheet-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .sheet-name { font-size: 14px; font-weight: 500; color: var(--ink); line-height: 1.4; }
+  .sheet-sub {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 6px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--ink-muted);
+  }
+  .sheet-dept { font-weight: 600; color: var(--ink); }
+  .sheet-dot { color: var(--ink-faint); }
+  .sheet-pill {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--surface-alt);
+    color: var(--ink-muted);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .sheet-pill.done { background: var(--success-soft); color: var(--success); border-color: transparent; }
+  .sheet-pill.doing { background: var(--accent-soft); color: var(--accent-strong); border-color: transparent; }
+  .sheet-pill.requested { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+  .sheet-pill.late { background: var(--urgent-soft); color: var(--urgent); border-color: transparent; }
+  .sheet-empty { font-size: 13px; color: var(--ink-muted); margin: 0; padding: 14px 16px; }
+  @media (max-width: 560px) {
+    .detail-panel { padding: 16px; }
+    .sheet-row { flex-wrap: wrap; row-gap: 6px; padding: 12px 14px; }
+    .sheet-main { flex-basis: calc(100% - 78px); }
+    .sheet-row .sheet-pill { margin-left: 78px; }
+    .next-action-basis { display: none; }
+    /* 16px stops iOS Safari from zooming the page when a field is focused */
+    .booth-field, .chip-input, .detail-note { font-size: 16px; }
+  }
+  .detail-note {
+    width: 100%;
+    min-height: 84px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-alt);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.5;
+    resize: vertical;
+  }
+  .detail-note:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+  }
+  .detail-note::placeholder { color: var(--ink-faint); }
+
+  .goto-btn {
+    margin-top: 12px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+    border: 0;
+    border-radius: 999px;
+    padding: 7px 14px;
+    cursor: pointer;
+  }
+  .goto-btn:hover { text-decoration: underline; }
+  .goto-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .goto-row .goto-btn { margin-top: 0; }
+  .goto-btn.secondary { background: transparent; color: var(--ink-muted); box-shadow: inset 0 0 0 1px var(--border); }
+  .goto-btn.secondary:hover { color: var(--accent-strong); }
+  .goto-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Deadline page */
+  .dl-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+  }
+  .dl-del {
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 0;
+    cursor: pointer;
+  }
+  .dl-del:hover { color: var(--urgent); border-color: var(--urgent); }
+  .dl-del.armed { background: var(--urgent); border-color: var(--urgent); color: var(--bg); }
+  .dl-del:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  @media (max-width: 560px) {
+    .dl-panel { padding: 16px; }
+  }
+
+  /* 전시·학회 목록 */
+  .co-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .co-head-left { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .rg-year-seg { margin: 0; flex-shrink: 0; }
+  .rg-year-seg .seg-btn { flex: 0 0 auto; padding: 7px 14px; }
+  .co-month {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 20px 0 8px;
+  }
+  .co-month span { font-size: 12.5px; font-weight: 500; color: var(--ink-muted); margin-left: 4px; }
+  .co-group { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .co-row {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .co-row:last-child { border-bottom: none; }
+  .co-row.is-done .co-name { color: var(--ink-faint); text-decoration: line-through; }
+  .co-date { display: flex; flex-direction: column; gap: 2px; }
+  .co-date b { font-size: 14px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .co-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .co-name { font-size: 14px; font-weight: 500; color: var(--ink); line-height: 1.4; }
+  .co-actions { display: flex; align-items: center; gap: 8px; }
+  .co-edit {
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 12px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .co-edit:hover { color: var(--accent-strong); border-color: var(--accent); }
+  .co-edit:focus-visible, .co-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .co-close {
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--on-accent);
+    background: var(--accent);
+    border: 0;
+    border-radius: 8px;
+    padding: 7px 16px;
+    cursor: pointer;
+  }
+  .co-empty { border: 1px solid var(--border); border-radius: 10px; margin-top: 14px; }
+  @media (max-width: 560px) {
+    .co-row { grid-template-columns: 76px minmax(0, 1fr); padding: 12px 14px; }
+    .co-actions { grid-column: 2; flex-wrap: wrap; }
+  }
+
+  /* Booth info */
+  .booth-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .field.full { grid-column: 1 / -1; }
+  .field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .booth-field,
+  .chip-input-wrap {
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+  }
+  .booth-field { padding: 9px 11px; width: 100%; min-width: 0; }
+  .booth-field::placeholder, .chip-input::placeholder { color: var(--ink-faint); }
+  .booth-field:focus, .chip-input-wrap:focus-within {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+  }
+  .chip-input-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
+  }
+  #lineup-chips { display: contents; }
+  .lineup-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 3px 3px 3px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+  }
+  .lineup-remove {
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1;
+    width: 20px;
+    height: 20px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+  .lineup-remove:hover { background: color-mix(in srgb, var(--ink) 10%, transparent); }
+  .lineup-remove:focus-visible { outline: 2px solid var(--accent); }
+  .chip-input {
+    flex: 1;
+    min-width: 140px;
+    border: 0;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--ink);
+    padding: 4px 5px;
+  }
+  .link-row { display: flex; gap: 6px; }
+  .link-open {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 14px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+    border-radius: 9px;
+    text-decoration: none;
+  }
+  .link-open:hover { text-decoration: underline; }
+  .link-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  @media (max-width: 560px) {
+    .booth-grid { grid-template-columns: 1fr; }
+  }
+
+
+  /* Shared-data states */
+  .notice {
+    background: var(--warn-soft);
+    color: var(--warn);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+    margin: 0 0 14px;
+  }
+  .save-status.error::before { background: var(--urgent); }
+  .side-loading { font-size: 13.5px; color: var(--ink-faint); margin: 8px 0; }
+  .side-state.cancelled { background: var(--surface-alt); color: var(--ink-faint); box-shadow: inset 0 0 0 1px var(--border); }
+  .side-item.is-cancelled .side-name { text-decoration: line-through; color: var(--ink-faint); }
+  .tag.cancelled { color: var(--urgent); }
+  .tag.kind { color: var(--ink); }
+  button:disabled, input:disabled, select:disabled, textarea:disabled { cursor: not-allowed; opacity: 0.6; }
+  .empty-card {
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+    padding: 32px 20px;
+    text-align: center;
+    color: var(--ink-muted);
+    font-size: 14px;
+  }
+  .empty-card p { margin: 0; }
+
+  .lineup-chip.static { padding: 3px 10px; }
+  .info-links { display: inline-flex; flex-wrap: wrap; gap: 12px; }
+  .info-link { font-size: 13px; font-weight: 600; color: var(--accent-strong); }
+
+  /* 전시·학회 정보 page */
+  .rg-add { margin-bottom: 14px; }
+  .rg-add-open {
+    flex-shrink: 0;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--on-accent);
+    background: var(--accent);
+    border: 0;
+    border-radius: 10px;
+    padding: 10px 16px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .rg-add-open { display: none !important; }
+  .rg-add-open:hover { background: var(--accent-strong); }
+  .rg-add-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .rg-add-form { border: 1px solid var(--accent); border-radius: 12px; padding: 16px; background: var(--surface-alt); }
+  .rg-add-title { font-size: 14px; font-weight: 700; margin: 0 0 12px; }
+  .rg-add-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .rg-add-cancel {
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 14px;
+    cursor: pointer;
+  }
+  .rg-add-error { color: var(--urgent); font-size: 13px; font-weight: 500; margin: 10px 0 0; }
+  .rg-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .rg-f { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .rg-f.w2 { grid-column: span 2; }
+  .rg-f.w3 { grid-column: span 3; }
+  .rg-f.w4 { grid-column: 1 / -1; }
+  .rg-f > label { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .rg-f > label.rg-section-label { font-size: 15px; font-weight: 700; margin: 0 0 6px; }
+  .rg-req { font-style: normal; font-size: 11px; font-weight: 600; color: var(--warn); margin-left: 4px; }
+  .rg-f.is-missing .booth-field, .rg-f.is-missing .chip-input-wrap { border-color: var(--warn); border-style: dashed; background: var(--surface); }
+  .rg-memo { min-height: 84px; resize: vertical; line-height: 1.5; }
+  .rg-list { margin-bottom: 4px; }
+  .rg-table-head, .rg-row {
+    display: grid;
+    grid-template-columns: 104px minmax(150px, 1.5fr) minmax(110px, 1fr) minmax(100px, 1fr) minmax(150px, 1.2fr);
+    gap: 14px;
+    align-items: center;
+    padding: 14px 18px;
+  }
+  .rg-table-head {
+    padding-block: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    background: var(--surface-alt);
+    border-bottom: 1px solid var(--border);
+  }
+  .rg-row {
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+    background: var(--surface);
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .rg-cell { display: flex; flex-direction: column; gap: 3px; min-width: 0; word-break: keep-all; }
+  .rg-cell-label { display: none; font-size: 11.5px; font-weight: 600; color: var(--ink-muted); }
+  .rg-main { font-size: 14px; font-weight: 500; color: var(--ink); line-height: 1.35; overflow-wrap: anywhere; }
+  .rg-c-name .rg-main { font-size: 15px; font-weight: 600; }
+  .rg-c-date .rg-main { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .rg-sub { font-size: 12.5px; color: var(--ink-muted); line-height: 1.4; }
+  .rg-c-date .rg-sub { font-family: "JetBrains Mono", monospace; font-weight: 600; font-size: 12px; }
+  .rg-none { color: var(--urgent); font-weight: 500; }
+  .rg-meter { display: flex; align-items: center; gap: 8px; }
+  .rg-meter-track { flex: 1; max-width: 120px; height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; }
+  .rg-meter-fill { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
+  .rg-meter-fill.done { background: var(--success); }
+  .rg-meter-fill.late { background: var(--urgent); }
+  .rg-meter b { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--ink); }
+  .rg-need-label { color: var(--urgent); font-weight: 700; margin-right: 2px; }
+  /* Narrower screens: each exhibition becomes a small card with labelled fields. */
+  @container main (max-width: 760px) {
+    .rg-table-head { display: none; }
+    .rg-row {
+      grid-template-columns: 1fr 1fr;
+      grid-template-areas: "name name" "date place" "booth info";
+      gap: 12px 16px;
+      align-items: start;
+    }
+    .rg-c-name { grid-area: name; }
+    .rg-c-date { grid-area: date; }
+    .rg-c-place { grid-area: place; }
+    .rg-c-booth { grid-area: booth; }
+    .rg-c-info { grid-area: info; }
+    .rg-cell-label { display: block; }
+    .rg-c-name .rg-cell-label { display: none; }
+  }
+  @media (max-width: 480px) {
+    .rg-row { padding: 14px; gap: 10px 12px; }
+  }
+  .rg-row:last-child { border-bottom: none; }
+  .rg-row:hover { background: var(--surface-alt); }
+  .rg-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .rg-row.is-cancelled .co-name { color: var(--ink-faint); }
+  .rg-group-empty { margin: 0; padding: 18px; font-size: 13.5px; color: var(--ink-muted); border-bottom: 1px solid var(--border); }
+  .rg-group-empty:last-child { border-bottom: none; }
+  /* The ended group is set off by a single stronger rule under it — no fills, and its rows keep
+     full-strength text so they read as easily as the upcoming ones. */
+  .rg-ended-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 13px 18px;
+    border: 0;
+    border-bottom: 2px solid color-mix(in srgb, var(--ink-faint) 55%, var(--border));
+    background: var(--surface);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+  }
+  .rg-ended-toggle[aria-expanded="true"] { border-bottom: 1px solid var(--border); }
+  .rg-ended-toggle:hover { background: var(--surface-alt); }
+  .rg-ended { border-bottom: 2px solid color-mix(in srgb, var(--ink-faint) 55%, var(--border)); }
+  .rg-ended-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .rg-ended-chev { width: 16px; height: 16px; flex: none; color: var(--ink-muted); transform: rotate(-90deg); transition: transform 0.18s; }
+  .rg-ended-toggle[aria-expanded="true"] .rg-ended-chev { transform: none; }
+  .rg-ended-count {
+    min-width: 20px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--surface-alt);
+    box-shadow: inset 0 0 0 1px var(--border);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11.5px;
+    text-align: center;
+    color: var(--ink-muted);
+  }
+  /* 이블라스트 모아보기 */
+  .eb-head, .eb-row {
+    display: grid;
+    grid-template-columns: minmax(170px, 0.8fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+    padding: 16px 18px;
+  }
+  .eb-head { padding-block: 10px; }
+  .eb-row { align-items: start; border-bottom: 1px solid var(--border); background: var(--surface); }
+  .eb-row:last-child { border-bottom: none; }
+  .eb-open {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    text-align: left;
+    color: inherit;
+    cursor: pointer;
+  }
+  .eb-open:hover .rg-main { color: var(--accent-strong); }
+  .eb-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+  .eb-open .rg-sub { font-variant-numeric: tabular-nums; }
+  .eb-cell { min-width: 0; }
+  .eb-images { gap: 8px; padding: 0; align-items: flex-start; }
+  .eb-images .img-thumb { width: 96px; height: 128px; border-radius: 8px; }
+  .eb-images .img-thumb img { object-position: top; }
+  /* The add tile stays a small "+" square so empty slots don't take a full preview's space. */
+  .eb-images .img-add { width: 52px; height: 52px; border-style: dashed; border-radius: 8px; }
+  .eb-images .img-add svg { display: none; }
+  .eb-images .img-add::before { content: "+"; font-size: 24px; font-weight: 300; line-height: 1; }
+  .eb-images .img-add:hover { color: var(--accent-strong); border-color: var(--accent); }
+  .eb-images:empty::before { content: attr(data-empty); font-size: 13px; color: var(--ink-faint); line-height: 1.6; }
+  .eb-list.is-single .eb-head span:first-child, .eb-list.is-single .eb-open { display: none; }
+  .eb-list.is-single .eb-head, .eb-list.is-single .eb-row { grid-template-columns: 1fr 1fr; }
+  .eb-list.is-single .img-thumb { width: 150px; height: 200px; }
+  @container main (max-width: 760px) {
+    .eb-head { display: none; }
+    .eb-row { grid-template-columns: 1fr; gap: 12px; }
+    .eb-list.is-single .eb-row { grid-template-columns: 1fr; }
+    .eb-cell .rg-cell-label { display: block; margin-bottom: 6px; }
+    .eb-images .img-thumb { width: 84px; height: 112px; }
+  }
+  /* Exhibition logos: always on a white tile, since most marks are drawn for a white page */
+  .ev-logo {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 56px;
+    height: 38px;
+    padding: 5px 7px;
+    border-radius: 9px;
+    background: #FFFFFF;
+    box-shadow: inset 0 0 0 1px rgba(22, 22, 40, 0.08);
+    overflow: hidden;
+  }
+  .ev-logo img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+  .ev-logo.is-mono, .ev-logo.is-broken {
+    background: var(--accent-soft);
+    box-shadow: none;
+    color: var(--accent-strong);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .ev-logo.is-broken img { display: none; }
+  .ev-logo.is-broken::after { content: attr(data-mono); }
+  .ev-logo.sm { width: 46px; height: 30px; padding: 4px 5px; border-radius: 7px; font-size: 11px; }
+  .ev-logo.lg { width: 128px; height: 68px; padding: 9px 12px; border-radius: 12px; font-size: 20px; }
+  .side-item { align-items: center; }
+  .rg-name-row { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .rg-name-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .eb-open.rg-name-row { align-items: center; }
+  .logo-field { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+  .logo-field-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .logo-field-label { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .logo-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .logo-actions .goto-btn { margin-top: 0; }
+  .logo-pick { position: relative; }
+  .logo-pick input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .logo-pick:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .logo-hint { font-size: 12px; color: var(--ink-faint); }
+  @container detail (max-width: 640px) {
+    .detail-head-row > .ev-logo.lg { width: 84px; height: 48px; padding: 6px 8px; }
+  }
+  .rg-missing { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+  .rg-miss { font-size: 11.5px; font-weight: 600; color: var(--urgent); background: var(--urgent-soft); border-radius: 4px; padding: 1px 6px; }
+  .rg-progress { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .rg-progress-label { font-size: 11px; font-weight: 600; color: var(--ink-muted); white-space: nowrap; }
+  .rg-status { font-size: 13px; color: var(--ink-muted); margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .rg-ok { color: var(--success); font-weight: 600; }
+  .rg-updated { font-size: 12px; color: var(--ink-faint); margin: 6px 0 0; }
+  #info-status-block { margin-bottom: 32px; }
+  .rg-danger {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+  .rg-danger .dl-del { padding: 8px 14px; }
+  @media (max-width: 720px) {
+    .rg-grid { grid-template-columns: 1fr 1fr; }
+    .rg-f.w3 { grid-column: 1 / -1; }
+  }
+
+  @media (max-width: 400px) {
+    .rg-grid { grid-template-columns: 1fr; }
+    .rg-f.w2, .rg-f.w3 { grid-column: 1 / -1; }
+  }
+</style>
+
+<div class="app">
+  <aside class="side-rail">
+    <div class="side-panel">
+      <div class="side-panel-head">
+        <p class="side-panel-title" id="side-panel-title">전시 일정</p>
+        <p class="side-panel-sub" id="side-panel-sub"></p>
+      </div>
+      <div class="side-panel-tools">
+        <span class="save-status pending" id="save-status" role="status" title="연결 중…">연결 중…</span>
+      </div>
+      <div class="seg" role="group" aria-label="연도" data-filter="year"></div>
+      <div id="side-list"></div>
+    </div>
+  </aside>
+
+<div class="page">
+  <header class="sheet-bar" id="sheet-bar">
+    <nav class="sheet-tabs" id="sheet-tabs" aria-label="시트">
+      <button type="button" class="sheet-tab" data-sheet="info">
+        <svg class="sheet-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+        <span class="sheet-label">전시·학회 정보</span>
+      </button>
+      <button type="button" class="sheet-tab" data-sheet="checklist">
+        <svg class="sheet-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M8 17v-4M13 17V9M18 17V6"/></svg>
+        <span class="sheet-label">마케팅 대시보드</span>
+      </button>
+      <button type="button" class="sheet-tab" data-sheet="eblast">
+        <svg class="sheet-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        <span class="sheet-label">이블라스트</span>
+      </button>
+    </nav>
+    <div class="top-tools" id="top-tools">
+    <button type="button" class="icon-btn theme-toggle" id="theme-toggle">
+      <svg class="theme-icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="theme-icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <button type="button" class="lang-toggle" id="lang-toggle">
+      <svg class="lang-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+      <span id="lang-toggle-label">English</span>
+    </button>
+    </div>
+  </header>
+
+  <p class="notice" id="notice" role="status" hidden></p>
+
+  <div class="next-actions" id="next-actions" hidden></div>
+
+  <div class="main-panel">
+    <div class="detail-panel panel-box" id="detail-panel" hidden></div>
+    <div class="dl-panel rg-panel panel-box" id="registry-panel"><div class="empty-card"><p id="cards-grid-loading">불러오는 중…</p></div></div>
+    <p class="as-of" id="as-of"></p>
+  </div>
+</div>
+</div>
+
+<dialog class="img-viewer" id="img-viewer" aria-label="이미지 보기">
+  <div class="img-viewer-head">
+    <span class="img-viewer-name" id="img-viewer-name"></span>
+    <span class="img-viewer-actions">
+      <a class="img-viewer-open" id="img-viewer-open" href="#" target="_blank" rel="noopener noreferrer">새 탭에서 열기</a>
+      <button type="button" class="dl-del" id="img-viewer-del">삭제</button>
+      <button type="button" class="co-close" id="img-viewer-close">닫기</button>
+    </span>
+  </div>
+  <img class="img-viewer-img" id="img-viewer-img" alt="">
+</dialog>
+
+<script>
+/* Public read-only snapshot: the page's data layer answers from this frozen copy, nothing is written. */
+window.__ASSET_FILES = {"b502a920876f94b9466d08e0d8407e6c": "logos/logo-intercharm-korea.png", "225139fedc56d86defb4945c5e9012df": "logos/logo-dubai-derma.png", "7adbb1955b770c749ea7924da39e8774": "logos/logo-cosmoprof-asia.png", "4304b6a09d4b88f3d125093530a598d7": "logos/logo-koreaderma.png", "4eec09c70cc4ca0373195079cb4b032d": "logos/logo-imcas.svg", "12e2fce286c2d1a1517193fc804cef01": "logos/logo-kimes.png", "3371eeade0b936a8873bdf3f928f7d91": "logos/logo-amwc-cannes-2027.png", "29cbc3fe2abdce77ac9840a55f37f0a1": "logos/logo-cosmobeauty-seoul-2027.png"};
+(function () {
+  var SEED = {"events/e0": {"archived": false, "boothD": 3, "boothDue": "2026-09-11", "boothNo": "4G26", "boothNote": "", "boothSqm": 18, "boothType": "독립", "boothW": 6, "country": "Korea", "end": "2026-10-17", "kind": "exhibition", "lineup": ["ECM", "Lipolysis", "HA Body", "CaHA", "PLLA+PN"], "link": "", "location": "domestic", "memo": "", "name": "K-Beauty Expo 2026", "order": 0, "owner": "", "site": "", "start": "2026-10-15", "status": "confirmed", "updatedAt": "2026-09-28T00:12:29.109Z", "updatedBy": "", "venue": "KINTEX"}, "events/e1": {"archived": false, "boothD": 2.5, "boothDue": "", "boothNo": "C26", "boothNote": "", "boothSqm": 10, "boothType": "독립", "boothW": 4, "country": "UAE", "end": "2026-10-23", "kind": "conference", "lineup": ["ECM", "HA Body", "CaHA", "Lipolysis"], "link": "", "location": "international", "memo": "", "name": "AMWC Dubai 2026", "order": 1, "owner": "", "site": "", "start": "2026-10-21", "status": "confirmed", "updatedAt": "2026-12-22T00:00:00.000Z", "updatedBy": "", "venue": "Grand Hyatt Dubai"}, "events/e10": {"archived": false, "boothD": "", "boothDue": "", "boothNo": "A-D23 / A-D28", "boothNote": "", "boothSqm": 18, "boothType": "", "boothW": "", "country": "Korea", "end": "2026-07-03", "kind": "exhibition", "lineup": [], "link": "", "location": "domestic", "logo": "b502a920876f94b9466d08e0d8407e6c", "memo": "", "name": "INTERcharm Korea 2026", "order": 10, "owner": "", "site": "", "start": "2026-07-01", "status": "confirmed", "updatedAt": "2026-12-22T00:00:00.000Z", "updatedBy": "", "venue": ""}, "events/e11": {"archived": false, "boothD": "", "boothDue": "", "boothNo": "", "boothNote": "", "boothSqm": "", "boothType": "", "boothW": "", "country": "Seoul, Korea", "end": "2027-03-21", "kind": "exhibition", "lineup": [], "link": "", "location": "domestic", "logo": "12e2fce286c2d1a1517193fc804cef01", "memo": "", "name": "KIMES 2027", "order": 11, "owner": "", "site": "", "start": "2027-03-18", "status": "confirmed", "updatedAt": "2026-12-22T00:00:00.000Z", "updatedBy": "", "venue": ""}, "events/e2": {"archived": false, "boothD": 3, "boothDue": "", "boothNo": "3E-Q2A", "boothNote": "", "boothSqm": 15, "boothType": "조립", "boothW": 5, "country": "Hong Kong", "end": "2026-11-13", "kind": "exhibition", "lineup": ["ECM", "CaHA", "HA Body", "rH Collagen"], "link": "", "location": "international", "logo": "7adbb1955b770c749ea7924da39e8774", "memo": "", "name": "Cosmoprof Asia 2026", "order": 2, "owner": "", "site": "", "start": "2026-11-11", "status": "confirmed", "updatedAt": "2026-12-22T00:00:00.000Z", "updatedBy": "", "venue": ""}, "events/e3": {"archived": false, "boothD": 3, "boothNo": "", "boothNote": "조립·목공·독립 모두 가능", "boothSqm": 18, "boothType": "", "boothW": 6, "country": "Korea", "end": "2026-12-13", "kind": "conference", "lineup": [], "link": "", "location": "domestic", "logo": "4304b6a09d4b88f3d125093530a598d7", "memo": "", "name": "KOREADERMA 2026", "order": 3, "owner": "", "site": "", "start": "2026-12-11", "status": "confirmed", "updatedAt": "2026-09-23T13:30:00.000Z", "updatedBy": "", "venue": "COEX Magok"}, "events/e4": {"archived": false, "boothD": 3.5, "boothNo": "G114", "boothNote": "", "boothSqm": 15, "boothType": "독립", "boothW": 4.5, "country": "Paris, France", "end": "2027-01-30", "kind": "conference", "lineup": [], "link": "", "location": "international", "logo": "4eec09c70cc4ca0373195079cb4b032d", "memo": "", "name": "IMCAS 2027", "order": 4, "owner": "", "site": "", "start": "2027-01-28", "status": "confirmed", "updatedAt": "2026-12-22T00:00:00.000Z", "updatedBy": "", "venue": "Palais des Congrès"}, "events/e5": {"archived": false, "boothD": 3, "boothNo": "E10", "boothNote": "", "boothSqm": 21, "boothType": "독립", "boothW": 7, "country": "Cannes, France", "end": "2027-04-03", "kind": "conference", "lineup": [], "link": "", "location": "international", "logo": "3371eeade0b936a8873bdf3f928f7d91", "memo": "", "name": "AMWC Cannes 2027", "order": 5, "owner": "", "site": "", "start": "2027-04-01", "status": "confirmed", "updatedAt": "2026-12-22T00:00:00.000Z", "updatedBy": "", "venue": "Palais des Festivals"}, "events/e6": {"archived": false, "boothD": "", "boothNo": "", "boothNote": "", "boothSqm": "", "boothType": "", "boothW": "", "country": "Korea", "end": "2027-05-21", "kind": "exhibition", "lineup": [], "link": "", "location": "domestic", "logo": "29cbc3fe2abdce77ac9840a55f37f0a1", "memo": "", "name": "COSMOBEAUTY SEOUL 2027", "order": 6, "owner": "", "site": "", "start": "2027-05-19", "status": "cancelled", "updatedAt": "2026-12-22T00:00:00.000Z", "updatedBy": "", "venue": ""}, "events/e7": {"archived": false, "boothD": 4, "boothNo": "2B 135", "boothNote": "", "boothSqm": 16, "boothType": "독립", "boothW": 4, "country": "Istanbul, Türkiye", "end": "2027-06-05", "kind": "exhibition", "lineup": [], "link": "", "location": "international", "memo": "", "name": "BeautyIstanbul 2027", "order": 7, "owner": "", "site": "", "start": "2027-06-03", "status": "confirmed", "updatedAt": "2026-09-23T13:30:00.000Z", "updatedBy": "", "venue": ""}, "events/e8": {"archived": false, "boothD": 3, "boothNo": "", "boothNote": "", "boothSqm": 18, "boothType": "독립", "boothW": 6, "country": "Korea", "end": "2027-07-09", "kind": "exhibition", "lineup": [], "link": "", "location": "domestic", "logo": "b502a920876f94b9466d08e0d8407e6c", "memo": "", "name": "InterCHARM Korea 2027", "order": 8, "owner": "", "site": "", "start": "2027-07-07", "status": "review", "updatedAt": "2026-09-23T13:30:00.000Z", "updatedBy": "", "venue": "COEX"}, "events/e9": {"archived": false, "boothD": 3, "boothDue": "2026-09-08", "boothNo": "6B17", "boothNote": "", "boothSqm": 18, "boothType": "독립", "boothW": 6, "country": "UAE", "end": "2026-09-10", "kind": "conference", "lineup": ["ECM", "PLLA", "HA BODY", "CaHA", "RH Collagen"], "link": "", "location": "international", "logo": "225139fedc56d86defb4945c5e9012df", "memo": "", "name": "Dubai Derma 2026", "order": 9, "owner": "", "site": "", "start": "2026-09-08", "status": "confirmed", "updatedAt": "2026-12-22T00:00:00.000Z", "updatedBy": "", "venue": "DWTC"}, "marketing/e0": {"checks": {"afterEblast": true, "beforeEblast": true, "boothStructure": true, "display": true, "emailList": true, "photoFolder": true}, "due": {}, "images": {}, "note": ""}, "marketing/e1": {"checks": {"afterEblast": true, "beforeEblast": true, "boothStructure": true, "display": true, "emailList": true, "photoFolder": true}, "due": {}, "images": {}, "note": ""}, "marketing/e10": {"checks": {"afterEblast": true, "beforeEblast": true, "boothStructure": true, "display": true, "emailList": true, "photoFolder": true}, "due": {}, "images": {}, "note": ""}, "marketing/e2": {"checks": {"afterEblast": true, "beforeEblast": true, "boothStructure": true, "display": true, "emailList": true, "photoFolder": true}, "due": {}, "images": {}, "note": ""}, "marketing/e3": {"checks": {"afterEblast": true, "beforeEblast": true, "boothStructure": true, "display": true, "emailList": true, "photoFolder": true}, "due": {}, "images": {}, "note": ""}, "marketing/e4": {"checks": {"beforeEblast": true, "boothStructure": true}, "due": {}, "images": {}, "note": ""}, "marketing/e9": {"checks": {"afterEblast": true, "beforeEblast": true, "boothStructure": true, "display": true, "emailList": true, "photoFolder": true}, "due": {}, "images": {}, "note": ""}};
+  var docs = function (coll) { return Object.keys(SEED).filter(function (k) { return k.indexOf(coll + "/") === 0; }).map(function (k) { return { type: "added", doc: { id: k.split("/")[1], data: function () { return SEED[k]; } } }; }); };
+  var refuse = function () { return Promise.reject({ code: "not_granted" }); };
+  var db = {
+    collection: function (c) { return { doc: function () { return { id: "x" + Math.random().toString(36).slice(2) }; }, onSnapshot: function (fn) { setTimeout(function () { fn({ docChanges: function () { return docs(c); } }); }, 0); return function () {}; } }; },
+    doc: function (p) { return { get: function () { return Promise.resolve({ exists: p in SEED, data: function () { return SEED[p]; } }); }, set: refuse, update: refuse, delete: refuse }; }
+  };
+  var user = { id: function () { return Promise.resolve(""); }, can: function () { return Promise.resolve(false); }, isOwner: function () { return false; }, canEdit: function () { return false; }, profiles: function () { return Promise.resolve({}); } };
+  window.claude = { use: function (n) { return Promise.resolve(n === "db" ? db : n === "user" ? user : null); } };
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+
+  // ---------- Constants ----------
+  // `due` says where a checklist deadline comes from: "sales" (entered by the sales rep on 전시·학회 정보),
+  // "auto" (derived from the exhibition dates), "sales" (entered by the sales team),
+  // or "manual" (typed directly into the task row, if one is ever added).
+  const TASKS = [
+    { key: "boothStructure", label: { ko: "컬러·구조", en: "Color & Layout" }, full: { ko: "부스 메인컬러·구조 기획", en: "Booth Color & Layout Plan" }, phase: "before", due: "sales", dueField: "boothDue", images: true },
+    { key: "beforeEblast", label: { ko: "비포 이블", en: "Before E-blast" }, full: { ko: "비포 이블라스트 기획", en: "Before E-blast Plan" }, phase: "before", due: "auto", rule: "전시 시작 2개월 전", calc: e => addMonthsIso(e.start, -2), images: true },
+    { key: "display", label: { ko: "디스플레이", en: "Display" }, full: { ko: "디스플레이 기획", en: "Display Plan" }, phase: "before", due: "auto", rule: "전시 시작 전날", calc: e => addDaysIso(e.start, -1), images: true },
+    { key: "afterEblast", label: { ko: "애프터 이블", en: "After E-blast" }, full: { ko: "애프터 이블라스트 기획", en: "After E-blast Plan" }, phase: "after", due: "auto", rule: "전시 종료일", calc: e => evEnd(e), images: true },
+    { key: "emailList", label: { ko: "이메일 리스트", en: "Email List" }, full: { ko: "이메일 리스트 추가", en: "Add Email List" }, phase: "after", due: "auto", rule: "전시 종료 7일 후", calc: e => addDaysIso(evEnd(e), 7), images: true },
+    { key: "photoFolder", label: { ko: "현장 이미지", en: "On-site Photos" }, full: { ko: "현장 이미지 폴더링", en: "On-site Photo Folder" }, phase: "after", due: "auto", rule: "전시 종료 7일 후", calc: e => addDaysIso(evEnd(e), 7), images: true }
+  ];
+  const TASK_KEYS = TASKS.map(t => t.key);
+  const TASK_BY_KEY = Object.fromEntries(TASKS.map(t => [t.key, t]));
+  const LOC_LABEL = { domestic: { ko: "국내", en: "Domestic" }, international: { ko: "해외", en: "International" } };
+  const KIND_LABEL = { exhibition: { ko: "전시회", en: "Exhibition" }, conference: { ko: "학회", en: "Conference" } };
+  const STATUS_LABEL = { confirmed: { ko: "확정", en: "Confirmed" }, review: { ko: "검토중", en: "In Review" }, cancelled: { ko: "취소", en: "Cancelled" }, ended: { ko: "종료", en: "Ended" } };
+  const BOOTH_TYPES = ["독립", "조립", "목공", "기타"];
+  const BOOTH_TYPE_EN = { "독립": "Island", "조립": "Modular", "목공": "Custom Build", "기타": "Other" };
+  const STATE_LABEL = { done: { ko: "완료", en: "Done" }, late: { ko: "지연", en: "Late" }, risk: { ko: "임박", en: "Due Soon" } };
+  // Fixed Korean-language vocabulary (booth type) is stored as-is in the data regardless of
+  // UI language — trLabel() only swaps the DISPLAYED text when lang is "en".
+  function trLabel(koText) {
+    if (lang !== "en") return koText;
+    return BOOTH_TYPE_EN[koText] || koText;
+  }
+  // Cycled per month group in the left rail, so exhibitions in the same month share a
+  // color-coded accent bar (and adjacent months are always visibly different colors).
+  const MONTH_COLORS = ["#A99BFF", "#FF8FC8", "#FFA86B", "#4ADE9B", "#7CC4FF", "#E4B5FF"];
+  const CALENDAR_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>';
+  // The pre-exhibition info the sales team is asked to fill in; drives the "사전 정보 n/N" progress.
+  const INFO_FIELDS = [
+    { key: "name", label: { ko: "전시·학회명", en: "Name" }, ok: e => !!e.name.trim() },
+    { key: "dates", label: { ko: "기간", en: "Dates" }, ok: e => !!(e.start && e.end) },
+    { key: "place", label: { ko: "장소", en: "Venue" }, ok: e => !!(e.venue.trim() || e.country.trim()) },
+    { key: "boothNo", label: { ko: "부스 번호", en: "Booth No." }, ok: e => !!e.boothNo.trim() },
+    { key: "boothSize", label: { ko: "부스 사이즈", en: "Booth Size" }, ok: e => !!boothSqm(e) },
+    { key: "lineup", label: { ko: "제품 라인업", en: "Product Lineup" }, ok: e => e.lineup.length > 0 },
+    { key: "boothDue", label: { ko: "부스 구조 마감", en: "Booth Build Deadline" }, ok: e => !!e.boothDue }
+  ];
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  // ---------- Formatting ----------
+  function isoOk(s) { return typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s); }
+  const MONTH_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function fmtShort(iso) { if (!isoOk(iso)) return tr("unset"); const [, m, d] = iso.split("-"); return `${m}.${d}`; }
+  function fmtKDate(iso) {
+    if (!isoOk(iso)) return tr("unset");
+    const [, m, d] = iso.split("-");
+    return lang === "en" ? `${MONTH_EN[Number(m) - 1]} ${Number(d)}` : `${Number(m)}월 ${Number(d)}일`;
+  }
+  function daysUntil(iso) { return Math.round((new Date(iso + "T00:00:00") - today) / 86400000); }
+  function ddayLabel(d) { if (d === null) return tr("unset"); if (d > 0) return `D-${d}`; if (d === 0) return "D-DAY"; return `D+${Math.abs(d)}`; }
+  function ddayClass(d) { if (d === null) return ""; if (d <= 14) return "urgent"; if (d <= 45) return "soon"; return ""; }
+  function escapeHtml(str) {
+    return String(str == null ? "" : str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function escAttr(str) { return escapeHtml(str).replace(/"/g, "&quot;"); }
+  function safeUrl(raw) {
+    let u = String(raw || "").trim();
+    if (!u) return "";
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = "https://" + u;
+    try {
+      const url = new URL(u);
+      return url.protocol === "http:" || url.protocol === "https:" ? url.href : "";
+    } catch (e) { return ""; }
+  }
+  function shortName(name) { return String(name).replace(/ 20\d\d$/, ""); }
+  function fmtStamp(value) {
+    const d = value instanceof Date ? value : new Date(value);
+    if (isNaN(d)) return "";
+    return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+  }
+  // Key-order-independent JSON, used to tell a real remote change from the echo of our own write.
+  function stable(v) {
+    if (Array.isArray(v)) return "[" + v.map(stable).join(",") + "]";
+    if (v && typeof v === "object") return "{" + Object.keys(v).sort().map(k => JSON.stringify(k) + ":" + stable(v[k])).join(",") + "}";
+    return JSON.stringify(v === undefined ? null : v);
+  }
+  function optionsHtml(list, current, emptyLabel, labelOf) {
+    return list.map(v => `<option value="${escAttr(v)}"${v === current ? " selected" : ""}>${v ? escapeHtml(labelOf ? labelOf(v) : v) : emptyLabel}</option>`).join("");
+  }
+
+  // ---------- Documents (shared db data is untrusted: normalize every read) ----------
+  function str(v) { return typeof v === "string" ? v : ""; }
+  function num(v) { const n = Number(v); return v !== "" && v !== null && isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : ""; }
+  function normEvent(id, d) {
+    d = d || {};
+    return {
+      id: id,
+      name: str(d.name),
+      kind: d.kind === "conference" ? "conference" : "exhibition",
+      start: isoOk(d.start) ? d.start : "",
+      end: isoOk(d.end) ? d.end : "",
+      country: str(d.country),
+      venue: str(d.venue),
+      location: d.location === "domestic" ? "domestic" : "international",
+      status: ["confirmed", "review", "cancelled"].includes(d.status) ? d.status : "review",
+      boothNo: str(d.boothNo),
+      boothType: BOOTH_TYPES.includes(d.boothType) ? d.boothType : "",
+      boothW: num(d.boothW),
+      boothD: num(d.boothD),
+      boothSqm: num(d.boothSqm),
+      boothNote: str(d.boothNote),
+      boothDue: isoOk(d.boothDue) ? d.boothDue : "",
+      lineup: Array.isArray(d.lineup) ? d.lineup.filter(x => typeof x === "string" && x.trim()).slice(0, 60) : [],
+      site: str(d.site),
+      link: str(d.link),
+      owner: str(d.owner),
+      memo: str(d.memo),
+      order: typeof d.order === "number" && isFinite(d.order) ? d.order : 0,
+      archived: d.archived === true,
+      updatedAt: str(d.updatedAt),
+      updatedBy: str(d.updatedBy),
+      logo: typeof d.logo === "string" && /^[A-Za-z0-9_-]{8,64}$/.test(d.logo) ? d.logo : ""
+    };
+  }
+  function normMk(d) {
+    d = d || {};
+    const checks = {};
+    const due = {};
+    TASK_KEYS.forEach(k => {
+      if (d.checks && d.checks[k] === true) checks[k] = true;
+      if (d.due && isoOk(d.due[k]) && TASK_BY_KEY[k].due === "manual") due[k] = d.due[k];
+    });
+    const images = {};
+    TASKS.filter(t => t.images).forEach(t => {
+      const list = d.images && Array.isArray(d.images[t.key]) ? d.images[t.key] : [];
+      const clean = list
+        .filter(x => x && typeof x.id === "string" && /^[A-Za-z0-9_-]{8,64}$/.test(x.id))
+        .slice(0, 60)
+        .map(x => ({ id: x.id, name: str(x.name).slice(0, 120), addedAt: str(x.addedAt), addedBy: str(x.addedBy) }));
+      if (clean.length) images[t.key] = clean;
+    });
+    return { checks: checks, due: due, note: str(d.note), images: images };
+  }
+  function bodyOf(obj) { const b = Object.assign({}, obj); delete b.id; return b; }
+
+  // In-memory mirrors of the two collections: events (shared registry), marketing (checklist).
+  const EV = {};
+  const MK = {};
+  const loaded = { events: false, marketing: false };
+  function allLoaded() { return loaded.events && loaded.marketing; }
+
+  function sortEvents(list) {
+    return list.slice().sort((a, b) =>
+      (a.start || "9999").localeCompare(b.start || "9999") || a.order - b.order || a.name.localeCompare(b.name));
+  }
+  function liveEvents() { return sortEvents(Object.values(EV).filter(e => !e.archived)); }
+  function mkOf(id) { return MK[id] || normMk(null); }
+  function mkForWrite(id) { return MK[id] || (MK[id] = normMk(null)); }
+
+  // ---------- Event helpers ----------
+  function evName(e) { return e.name.trim() || tr("no_name"); }
+  function evEnd(e) { return e.end || e.start; }
+  function evDates(e) { return e.start ? `${fmtShort(e.start)}–${fmtShort(evEnd(e))}` : tr("date_unset"); }
+  function evPlace(e) { return [e.venue.trim(), e.country.trim()].filter(Boolean).join(" · "); }
+  function isEnded(e) { return !!evEnd(e) && daysUntil(evEnd(e)) < 0; }
+  function evStatus(e) { return e.status === "cancelled" ? "cancelled" : isEnded(e) ? "ended" : e.status; }
+  function isActive(e) { return !e.archived && e.status !== "cancelled"; }
+  function startDiff(e) { return e.start ? daysUntil(e.start) : null; }
+  function boothSqm(e) {
+    if (e.boothSqm) return e.boothSqm;
+    if (e.boothW && e.boothD) return Math.round(e.boothW * e.boothD * 10) / 10;
+    return 0;
+  }
+  function boothSizeText(e) {
+    const sqm = boothSqm(e);
+    if (!sqm) return "";
+    return `${sqm}㎡${e.boothW && e.boothD ? ` (${e.boothW}m × ${e.boothD}m)` : ""}`;
+  }
+  function completeness(e) {
+    const missing = INFO_FIELDS.filter(f => !f.ok(e));
+    return { done: INFO_FIELDS.length - missing.length, total: INFO_FIELDS.length, missing: missing };
+  }
+  function tagsHtml(e) {
+    const st = evStatus(e);
+    return `<span class="tag kind">${KIND_LABEL[e.kind][lang]}</span>` +
+      `<span class="tag ${e.location}">${LOC_LABEL[e.location][lang]}</span>` +
+      `<span class="tag ${st}">${STATUS_LABEL[st][lang]}</span>`;
+  }
+
+  const META_CAL_ICON = `<svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>`;
+  const META_PIN_ICON = `<svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>`;
+  const ATTACH_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>`;
+  // One line under an event name: D-day, dates | place | kind · location · status.
+  function evMetaHtml(e, withPlace, extra = "") {
+    const place = withPlace ? evPlace(e) : "";
+    return `<span class="dday ${ddayClass(startDiff(e))}">${ddayLabel(startDiff(e))}</span>` +
+      `<span class="meta-item meta-icon-item">${META_CAL_ICON}${evDates(e)}</span>` +
+      (withPlace ? `<span class="meta-item meta-icon-item${place ? "" : " meta-soft"}">${META_PIN_ICON}${escapeHtml(place || tr("place_unset"))}</span>` : "") +
+      `<span class="meta-item">${tagsHtml(e)}</span>${extra}`;
+  }
+  function isDone(id, key) { return !!mkOf(id).checks[key]; }
+  function countDone(id) { return TASK_KEYS.reduce((n, k) => n + (isDone(id, k) ? 1 : 0), 0); }
+  function isoOf(dt) {
+    return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+  }
+  // Same day of the month `months` away; clamps to the month's last day (e.g. 4/30 → 2/28).
+  function addMonthsIso(iso, months) {
+    const [y, m, d] = iso.split("-").map(Number);
+    const target = new Date(y, m - 1 + months, 1);
+    const last = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
+    target.setDate(Math.min(d, last));
+    return isoOf(target);
+  }
+  function addDaysIso(iso, days) {
+    const t = new Date(iso + "T00:00:00");
+    t.setDate(t.getDate() + days);
+    return isoOf(t);
+  }
+  function dueDate(id, key) {
+    const t = TASK_BY_KEY[key];
+    const e = EV[id];
+    if (t.due === "auto") return e && e.start ? t.calc(e) : "";
+    if (t.due === "sales") return e ? e[t.dueField] : "";
+    return mkOf(id).due[key] || "";
+  }
+  // Days to a deadline as a D-day chip, tinted by how close it is.
+  function dueChipHtml(days) {
+    if (days < 0) return `<span class="due-chip late">${tr("days_late", { n: Math.abs(days) })}</span>`;
+    if (days === 0) return `<span class="due-chip today">D-DAY</span>`;
+    return `<span class="due-chip ${days <= 7 ? "near" : "far"}">D-${days}</span>`;
+  }
+  function dueInfo(id, key) {
+    const date = dueDate(id, key);
+    if (!date) return null;
+    const days = daysUntil(date);
+    return { date: date, days: days, overdue: !isDone(id, key) && days < 0 };
+  }
+  function overdueCount(id) {
+    return TASKS.filter(t => { const d = dueInfo(id, t.key); return d && d.overdue; }).length;
+  }
+  function eventState(e) {
+    if (countDone(e.id) === TASKS.length) return "done";
+    if (overdueCount(e.id) > 0) return "late";
+    const diff = startDiff(e);
+    const beforeOpen = TASKS.some(t => t.phase === "before" && !isDone(e.id, t.key));
+    if (beforeOpen && diff !== null && diff >= 0 && diff <= 14) return "risk";
+    return "";
+  }
+
+  const RING_C = 2 * Math.PI * 15;
+  function ringSvg(done, total, state, size, withText) {
+    const pct = total ? done / total : 0;
+    const fill = pct > 0
+      ? `<circle class="ring-fill" cx="18" cy="18" r="15" stroke-dasharray="${RING_C.toFixed(2)}" stroke-dashoffset="${(RING_C * (1 - pct)).toFixed(2)}" transform="rotate(-90 18 18)"></circle>`
+      : "";
+    const text = withText
+      ? `<text class="ring-text" x="18" y="18" text-anchor="middle" dominant-baseline="central">${done}/${total}</text>`
+      : "";
+    return `<svg class="ring ${state}" viewBox="0 0 36 36" width="${size}" height="${size}" aria-hidden="true"><circle class="ring-track" cx="18" cy="18" r="15"></circle>${fill}${text}</svg>`;
+  }
+
+  // ---------- Elements ----------
+  const noticeEl = document.getElementById("notice");
+  const sideListEl = document.getElementById("side-list");
+  const sideTitleEl = document.getElementById("side-panel-title");
+  const sidePanelSubEl = document.getElementById("side-panel-sub");
+  const nextActionsEl = document.getElementById("next-actions");
+  const detailEl = document.getElementById("detail-panel");
+  const rgEl = document.getElementById("registry-panel");
+  const mainPanelEl = document.querySelector(".main-panel");
+  const yearSegEl = document.querySelector('.seg[data-filter="year"]');
+  const saveStatusEl = document.getElementById("save-status");
+  const langToggleEl = document.getElementById("lang-toggle");
+  const themeToggleEl = document.getElementById("theme-toggle");
+  const topToolsEl = document.getElementById("top-tools");
+  const sheetTabsEl = document.getElementById("sheet-tabs");
+  const sheetTabs = sheetTabsEl.querySelectorAll(".sheet-tab");
+  const SHEET_LABEL = { info: "sheet_info", checklist: "sheet_marketing", eblast: "sheet_eblast" };
+  const sheetBarEl = document.getElementById("sheet-bar");
+
+  // ---------- Language (a per-viewer, per-device preference, like the color theme) ----------
+  const LANG_KEY = "expo-lang";
+  let lang = "ko";
+  try { lang = localStorage.getItem(LANG_KEY) === "en" ? "en" : "ko"; } catch (e) {}
+  // Every static UI phrase the app shows (not user-entered data like exhibition names,
+  // venues, notes or product lineups — those stay exactly as typed in either language).
+  const T = {
+    lang_toggle: { ko: "English", en: "한국어" },
+    theme_to_light: { ko: "라이트 모드로 보기", en: "Switch to light mode" },
+    theme_to_dark: { ko: "다크 모드로 보기", en: "Switch to dark mode" },
+    sheet_info: { ko: "전시·학회 정보", en: "Exhibition Info" },
+    sheet_marketing: { ko: "마케팅 대시보드", en: "Marketing Dashboard" },
+    sheet_eblast: { ko: "이블라스트", en: "E-blasts" },
+    eblast_title: { ko: "이블라스트 모아보기", en: "E-blast Gallery" },
+    eb_before: { ko: "비포 이블라스트", en: "Before E-blast" },
+    eb_after: { ko: "애프터 이블라스트", en: "After E-blast" },
+    eb_none: { ko: "아직 없음", en: "None yet" },
+    eb_back: { ko: "← 전체 이블라스트", en: "← All e-blasts" },
+    logo_label: { ko: "로고", en: "Logo" },
+    logo_upload: { ko: "로고 올리기", en: "Upload logo" },
+    logo_change: { ko: "바꾸기", en: "Change" },
+    logo_remove: { ko: "지우기", en: "Remove" },
+    logo_uploading: { ko: "올리는 중…", en: "Uploading…" },
+    logo_hint: { ko: "흰 배경에서 잘 보이는 PNG·SVG 로고", en: "A PNG or SVG logo that reads well on white" },
+    nav_sheets: { ko: "시트", en: "Sheets" },
+    back_to_list: { ko: "← 목록으로", en: "← Back to list" },
+    marketing_overview: { ko: "전시별 마케팅 진행", en: "Marketing Progress by Exhibition" },
+    checklist_col: { ko: "체크리스트", en: "Checklist" },
+    side_year_group: { ko: "연도", en: "Year" },
+    side_title: { ko: "전시 일정", en: "Exhibition Schedule" },
+    side_list_title: { ko: "전시·학회 목록", en: "Exhibitions & Conferences" },
+    side_empty: { ko: "등록된 전시·학회가 없어요.", en: "No exhibitions registered yet." },
+    side_sort_count: { ko: "날짜순 · {n}건", en: "By date · {n}" },
+    side_month_none: { ko: "일정 미정", en: "Unscheduled" },
+    all_years: { ko: "전체", en: "All" },
+    loading: { ko: "불러오는 중…", en: "Loading…" },
+    connecting: { ko: "연결 중…", en: "Connecting…" },
+    not_connected: { ko: "연결 안 됨", en: "Not connected" },
+    view_only: { ko: "보기 전용", en: "View only" },
+    saving: { ko: "저장 중…", en: "Saving…" },
+    saved_at: { ko: "저장됨 {t}", en: "Saved {t}" },
+    live_sync: { ko: "12/22 기준 공개본", en: "Public copy · Dec 22" },
+    storage_full_short: { ko: "저장 공간이 가득 찼어요", en: "Storage is full" },
+    storage_full: { ko: "저장 공간이 가득 차서 새 항목을 만들 수 없어요. 필요 없는 업무를 지운 뒤 다시 시도해 주세요.", en: "Storage is full, so new items can't be created. Delete unneeded tasks and try again." },
+    save_failed_short: { ko: "저장 실패", en: "Save failed" },
+    save_failed: { ko: "저장하지 못한 변경이 있어요. 잠시 후 다시 입력해 주세요.", en: "Some changes weren't saved. Please try entering them again shortly." },
+    view_only_notice: { ko: "2026년 12월 22일 기준 공개용 읽기 전용 화면이에요. 최신 내용과 입력은 팀 페이지에서 해 주세요.", en: "Read-only public copy as of Dec 22, 2026. Use the team page for the latest data and edits." },
+    load_failed: { ko: "공유 데이터를 불러오지 못했어요. 페이지를 새로 고쳐 주세요.", en: "Couldn't load shared data. Please refresh the page." },
+    connect_failed: { ko: "팀 데이터는 claude.ai에 로그인해야 볼 수 있어요. 화면 아래 '로그인'을 눌러 주세요. 로그인했는데도 보이지 않으면 공유한 사람에게 접근 권한을 요청해 주세요.", en: "Sign in to claude.ai to see the team's data — use the Log in button at the bottom of the screen. If it still doesn't show after signing in, ask the person who shared this page for access." },
+    needs_login_empty: { ko: "로그인하면 전시·학회 목록이 보여요.", en: "Sign in to see the exhibition list." },
+    next_actions_title: { ko: "다음 할 일", en: "Up Next" },
+    next_all_done: { ko: "모두 처리됨", en: "All done" },
+    next_empty: { ko: "마감이 잡힌 미완료 업무가 없어요.", en: "No open tasks with a deadline." },
+    next_late_n: { ko: "지연 {n}건", en: "{n} late" },
+    next_soon_n: { ko: "7일 내 {n}건", en: "{n} within 7 days" },
+    next_expo_basis: { ko: "전시 개막 기준", en: "Based on opening date" },
+    next_expo_end_basis: { ko: "전시 종료 기준", en: "Based on end date" },
+    next_target_detail: { ko: "목표 {d} · 세부 업무", en: "Target {d} · custom task" },
+    next_target: { ko: "목표 {d}", en: "Target {d}" },
+    next_end_after: { ko: "종료 후 {n}일", en: "{n}d after end" },
+    next_sub: { ko: "마감일 순 · 미완료 {a}건 중 {b}건", en: "By deadline · {b} of {a} open shown" },
+    booth_lineup_prefix: { ko: "라인업", en: "Lineup" },
+    booth_label: { ko: "부스", en: "Booth" },
+    booth_empty_card: { ko: "부스 정보 미입력 · 전시·학회 정보에서 입력 →", en: "Booth info not entered · Fill it in on Exhibition Info →" },
+    place_unset: { ko: "장소 미정", en: "Venue TBD" },
+    progress_rate: { ko: "진행률 {p}% · {a}/{b} 완료", en: "{p}% complete · {a}/{b} done" },
+    late_n: { ko: "지연 {n}", en: "{n} late" },
+    ended_group: { ko: "종료된 전시·학회", en: "Ended" },
+    upcoming_none: { ko: "예정된 전시·학회가 없어요.", en: "No upcoming exhibitions." },
+    year_empty: { ko: "이 연도에 등록된 전시·학회가 없어요.", en: "No exhibitions registered for this year." },
+    register_here: { ko: "전시·학회 정보에서 등록 →", en: "Register on Exhibition Info →" },
+    due_unset_sales: { ko: "마감일 미입력", en: "No deadline set" },
+    unset: { ko: "미정", en: "TBD" },
+    done: { ko: "완료", en: "Done" },
+    days_late: { ko: "{n}일 지연", en: "{n}d late" },
+    site_label: { ko: "공식 사이트", en: "Official Site" },
+    link_label: { ko: "자료 링크", en: "Reference Link" },
+    booth_no_missing: { ko: "부스 번호 미입력", en: "Booth No. not entered" },
+    booth_size_missing: { ko: "부스 사이즈 미입력", en: "Booth Size not entered" },
+    booth_type_missing: { ko: "부스 형태 미입력", en: "Booth Type not entered" },
+    lineup_missing: { ko: "제품 라인업 미입력", en: "Product Lineup not entered" },
+    booth_no: { ko: "부스 번호", en: "Booth No." },
+    booth_size: { ko: "부스 사이즈", en: "Booth Size" },
+    booth_type: { ko: "부스 형태", en: "Booth Type" },
+    lineup_label: { ko: "제품 라인업", en: "Product Lineup" },
+    note_and_files: { ko: "비고·자료", en: "Notes & Files" },
+    phase_before: { ko: "전시 전", en: "Pre-show" },
+    phase_after: { ko: "전시 후", en: "Post-show" },
+    complete_count: { ko: "{a}/{b} 완료", en: "{a}/{b} done" },
+    marketing_memo: { ko: "마케팅 메모", en: "Marketing Notes" },
+    memo_placeholder: { ko: "부스 컬러 후보, 업체 연락처 등 자유롭게 메모하세요", en: "Jot down booth color options, vendor contacts, etc." },
+    cannot_load_image: { ko: "불러올 수 없음", en: "Can't load" },
+    cannot_load_image_full: { ko: "이미지를 불러올 수 없어요. 삭제된 파일일 수 있어요.", en: "Can't load this image. It may have been deleted." },
+    open_new_tab: { ko: "새 탭에서 열기", en: "Open in new tab" },
+    delete: { ko: "삭제", en: "Delete" },
+    close: { ko: "닫기", en: "Close" },
+    image_default_name: { ko: "이미지", en: "Image" },
+    uploading: { ko: "업로드 중", en: "Uploading" },
+    uploading_ellipsis: { ko: "업로드 중…", en: "Uploading…" },
+    file_add: { ko: "파일 추가", en: "Add File" },
+    file_add_tooltip: { ko: "파일 추가 (끌어다 놓아도 돼요)", en: "Add file (or drag & drop)" },
+    err_too_large: { ko: "20MB 이하 이미지만 올릴 수 있어요.", en: "Only images under 20MB can be uploaded." },
+    err_unsupported_type: { ko: "PNG · JPG · GIF · WEBP 이미지만 올릴 수 있어요.", en: "Only PNG, JPG, GIF or WEBP images can be uploaded." },
+    err_quota: { ko: "이미지 저장 공간이 가득 찼어요. 필요 없는 이미지를 지운 뒤 다시 올려 주세요.", en: "Image storage is full. Delete unneeded images and try uploading again." },
+    err_rate_limited: { ko: "잠시 후 다시 올려 주세요.", en: "Please try uploading again shortly." },
+    err_upstream_auth: { ko: "로그인이 만료됐어요. 페이지를 새로 고친 뒤 다시 올려 주세요.", en: "Your login expired. Refresh the page and try uploading again." },
+    err_not_granted: { ko: "편집 권한이 있어야 이미지를 올릴 수 있어요.", en: "You need edit access to upload images." },
+    err_upload_generic: { ko: "이미지를 올리지 못했어요. 잠시 후 다시 시도해 주세요.", en: "Couldn't upload the image. Please try again shortly." },
+    confirm_delete_once_more: { ko: "한 번 더 누르면 삭제", en: "Tap again to delete" },
+    confirm_archive_once_more: { ko: "한 번 더 누르면 보관돼요", en: "Tap again to archive" },
+    confirm_delete: { ko: "삭제 확인", en: "Confirm delete" },
+    view_image: { ko: "이미지 보기", en: "View image" },
+    task_list_title: { ko: "업무 목록", en: "Task List" },
+    all_depts_scope: { ko: "전 부서 업무 · 내 체크리스트 마감 포함", en: "All-department tasks · includes my checklist deadlines" },
+    all_years_scope: { ko: "전체 연도", en: "All years" },
+    all_events_scope: { ko: "{y} 전시 전체", en: "All {y} exhibitions" },
+    all_years_events_scope: { ko: "전체 연도 전시 전체", en: "All Exhibitions" },
+    n_count: { ko: "{n}건", en: "{n}" },
+    add_task_for: { ko: "+ {name} 업무 추가", en: "+ Add task for {name}" },
+    add_task_to: { ko: "추가할 전시", en: "Add task to" },
+    add_task: { ko: "+ 업무 추가", en: "+ Add Task" },
+    total: { ko: "전체", en: "Total" },
+    incomplete: { ko: "미완료", en: "Open" },
+    late: { ko: "지연", en: "Late" },
+    due_7d: { ko: "7일 내 마감", en: "Due within 7d" },
+    all_events: { ko: "전체 학회", en: "All Exhibitions" },
+    events_group: { ko: "학회", en: "Exhibitions" },
+    hide_done: { ko: "완료 숨기기", en: "Hide done" },
+    dept_unset: { ko: "부서 미정", en: "Team TBD" },
+    no_matching_tasks: { ko: "조건에 맞는 업무가 없어요.", en: "No tasks match the current filters." },
+    edit_task: { ko: "업무 수정", en: "Edit task" },
+    task_name_label: { ko: "업무명", en: "Task Name" },
+    task_name_placeholder: { ko: "업무명", en: "Task name" },
+    target_date: { ko: "목표일", en: "Target Date" },
+    external_due: { ko: "외부 마감", en: "External Due" },
+    dept_label: { ko: "부서", en: "Team" },
+    status_label: { ko: "상태", en: "Status" },
+    note_label: { ko: "비고", en: "Note" },
+    note_link_placeholder: { ko: "비고·자료 링크", en: "Notes or a reference link" },
+    today: { ko: "오늘 마감", en: "Due today" },
+    today_short: { ko: "오늘", en: "Today" },
+    status_unset: { ko: "상태 미정", en: "No status" },
+    edit: { ko: "수정", en: "Edit" },
+    registry_info_link: { ko: "전시·학회 정보", en: "Exhibition Info" },
+    change_deadline: { ko: "마감일 변경", en: "Change deadline" },
+    external_due_prefix: { ko: "외부 마감", en: "External due" },
+    task_name_empty: { ko: "(업무명 없음)", en: "(untitled task)" },
+    archive_group: { ko: "보관함", en: "Archive" },
+    archive_hidden_note: { ko: "{n}건 · 모든 탭에서 숨겨진 항목", en: "{n} · hidden from all tabs" },
+    restore: { ko: "복원", en: "Restore" },
+    registered_events: { ko: "등록된 전시·학회", en: "Registered Exhibitions" },
+    year_col: { ko: "연도", en: "Year" },
+    add_new_event: { ko: "+ 새 전시·학회 등록", en: "+ Register New Exhibition" },
+    new_event_title: { ko: "새 전시·학회 등록", en: "Register New Exhibition" },
+    event_name_label: { ko: "전시·학회명", en: "Exhibition/Conference Name" },
+    required: { ko: "필수", en: "Required" },
+    event_name_placeholder: { ko: "예: Cosmoprof Bologna 2027", en: "e.g. Cosmoprof Bologna 2027" },
+    kind_label: { ko: "구분", en: "Type" },
+    domestic_intl_label: { ko: "국내/해외", en: "Domestic/Intl." },
+    start_date: { ko: "시작일", en: "Start Date" },
+    end_date: { ko: "종료일", en: "End Date" },
+    cancel: { ko: "취소", en: "Cancel" },
+    register_and_fill: { ko: "등록하고 정보 입력하기", en: "Register & Fill Info" },
+    period_col: { ko: "기간", en: "Period" },
+    event_col: { ko: "전시·학회", en: "Exhibition" },
+    place_col: { ko: "장소", en: "Venue" },
+    booth_col: { ko: "부스", en: "Booth" },
+    pre_info_col: { ko: "사전 정보", en: "Pre-show Info" },
+    year_none_short: { ko: "아직 등록된 전시·학회가 없어요.", en: "No exhibitions registered yet." },
+    booth_size_unset: { ko: "사이즈 미정", en: "Size TBD" },
+    date_unset: { ko: "날짜 미정", en: "Date TBD" },
+    ended: { ko: "종료", en: "Ended" },
+    missing_fields_prefix: { ko: "아직 입력이 필요한 항목", en: "Still needs" },
+    all_info_filled: { ko: "사전 정보가 모두 입력됐어요", en: "All pre-show info is filled in" },
+    last_updated: { ko: "최근 수정 {t}", en: "Last updated {t}" },
+    view_in_dashboard: { ko: "마케팅 대시보드에서 보기 →", en: "View in Marketing Dashboard →" },
+    basic_info: { ko: "기본 정보", en: "Basic Info" },
+    progress_status: { ko: "진행 상태", en: "Progress Status" },
+    country_city: { ko: "국가·도시", en: "Country / City" },
+    country_city_placeholder: { ko: "예: UAE, Dubai", en: "e.g. UAE, Dubai" },
+    venue_field: { ko: "장소 (전시장)", en: "Venue (Hall)" },
+    venue_placeholder: { ko: "예: KINTEX 제1전시장 · Hall 3", en: "e.g. KINTEX Hall 1 · Hall 3" },
+    booth_section: { ko: "부스", en: "Booth" },
+    booth_no_placeholder: { ko: "예: 4G26", en: "e.g. 4G26" },
+    width_m: { ko: "가로 (m)", en: "Width (m)" },
+    depth_m: { ko: "세로 (m)", en: "Depth (m)" },
+    area_sqm: { ko: "면적 (㎡)", en: "Area (m²)" },
+    auto_calc_wd: { ko: "가로×세로로 자동 계산", en: "Auto-calculated from W × D" },
+    auto_calc_value: { ko: "자동: {n}", en: "Auto: {n}" },
+    booth_note_field: { ko: "부스 비고", en: "Booth Notes" },
+    booth_note_placeholder: { ko: "예: 코너 부스 · 전기 2kW · 조립/목공 선택 가능", en: "e.g. Corner booth · 2kW power · modular/custom build option" },
+    marketing_deadline_section: { ko: "마케팅 연동 마감일", en: "Marketing-linked Deadline" },
+    marketing_deadline_hint: { ko: "영업 담당자가 입력해 주세요. 입력한 날짜가 마케팅팀 체크리스트의 컬러·구조 마감일로 바로 반영돼요.", en: "To be filled in by the sales rep. This date feeds straight into the marketing team's Color & Layout checklist deadline." },
+    booth_deadline_field: { ko: "부스 구조 데드라인", en: "Booth Build Deadline" },
+    sales_owner: { ko: "영업 담당자", en: "Sales Rep" },
+    sales_owner_placeholder: { ko: "예: 영업1팀 홍길동", en: "e.g. Sales Team 1, Jane Doe" },
+    lineup_input_hint: { ko: "제품명을 입력하고 Enter. 여러 개는 쉼표로 구분해도 돼요.", en: "Type a product name and press Enter. You can also separate multiple names with commas." },
+    lineup_input_placeholder: { ko: "예: 리쥬란 HB, 스킨부스터", en: "e.g. Rejuran HB, Skin Booster" },
+    reference_section: { ko: "참고 자료", en: "Reference" },
+    official_site_field: { ko: "공식 웹사이트", en: "Official Website" },
+    reference_link_field: { ko: "자료 링크 (도면·참가 안내)", en: "Reference Link (floor plan, exhibitor guide)" },
+    reference_link_placeholder: { ko: "드라이브·메일 첨부 링크", en: "Drive link or emailed attachment link" },
+    memo_field: { ko: "비고", en: "Notes" },
+    memo_field_placeholder: { ko: "참가비, 주최측 연락처, 제출 서류 등", en: "Participation fee, organizer contact, required documents, etc." },
+    archive_this_event: { ko: "이 전시·학회 보관하기", en: "Archive this exhibition" },
+    archive_hint: { ko: "보관하면 모든 탭에서 숨겨지고, 목록 아래 보관함에서 복원할 수 있어요.", en: "Archiving hides it from every tab; you can restore it later from the archive below the list." },
+    open_link: { ko: "열기", en: "Open" },
+    team_member_fallback: { ko: "팀원", en: "Team member" },
+    remove_item: { ko: "{name} 삭제", en: "Remove {name}" },
+    name_required: { ko: "전시·학회명을 입력해 주세요.", en: "Please enter an exhibition/conference name." },
+    end_before_start: { ko: "종료일이 시작일보다 빨라요.", en: "End date is earlier than the start date." },
+    footer_note: { ko: "오늘({d}) 기준 D-day 자동 계산 · 전시 정보와 진행 현황은 2026년 12월 22일 기준이에요.", en: "D-day is calculated from today ({d}) · Exhibition details and progress are as of Dec 22, 2026." },
+    no_name: { ko: "(이름 없음)", en: "(unnamed)" },
+    eg: { ko: "예:", en: "e.g." },
+    ready_progress: { ko: "준비 {a}/{b}", en: "Ready {a}/{b}" },
+    pre_info_progress: { ko: "사전 정보 {a}/{b}", en: "Pre-show info {a}/{b}" }
+  };
+  function tr(key, vars) {
+    const entry = T[key];
+    let s = entry ? (entry[lang] || entry.ko) : key;
+    if (vars) Object.keys(vars).forEach(k => { s = s.split("{" + k + "}").join(vars[k]); });
+    return s;
+  }
+
+  // ---------- UI state (per viewer, kept for the browser session) ----------
+  const UI_KEY = "expo-ui-state-v2";
+  const filterState = { year: "all" };
+  let selectedId = null;
+  let detailTab = "info";
+  let regAddOpen = false;
+  let endedOpen = false;
+  // No shared data this view (usually a signed-out visitor): empty lists mean "sign in", not "nothing yet".
+  let offline = false;
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(UI_KEY) || "null");
+    if (saved) {
+      if (typeof saved.year === "string") filterState.year = saved.year;
+      selectedId = typeof saved.selectedId === "string" ? saved.selectedId : null;
+      if (["info", "checklist", "eblast"].includes(saved.detailTab)) detailTab = saved.detailTab;
+      endedOpen = saved.endedOpen === true;
+    }
+  } catch (e) {}
+
+  function saveUiState() {
+    try {
+      sessionStorage.setItem(UI_KEY, JSON.stringify({
+        year: filterState.year, selectedId: selectedId, detailTab: detailTab, endedOpen: endedOpen
+      }));
+    } catch (e) {}
+  }
+  function validEvent(id) { return typeof id === "string" && !!EV[id] && !EV[id].archived; }
+  function ensureSelections() {
+    if (!validEvent(selectedId)) selectedId = null;
+  }
+  function activeId() {
+    return selectedId;
+  }
+
+  // ---------- Saving (one write at a time per document, bursts coalesced) ----------
+  let dbApi = null;
+  let userApi = null;
+  let assetsApi = null;
+  let myId = null;
+  let dbResolved = false;
+  let canWrite = true;
+  let lastSavedAt = null;
+  let saveError = "";
+  const writers = {};
+
+  function saveDoc(path, body, delay) {
+    if (!dbApi || !canWrite) return;
+    const w = writers[path] || (writers[path] = { timer: null, busy: false, op: null });
+    w.op = body === null ? { del: true } : { data: JSON.parse(JSON.stringify(body)) };
+    clearTimeout(w.timer);
+    w.timer = setTimeout(() => { w.timer = null; flush(path); }, delay || 0);
+    updateSaveStatus();
+  }
+  async function flush(path) {
+    const w = writers[path];
+    if (!w || w.busy || !w.op || w.timer) return;
+    const op = w.op;
+    w.op = null;
+    w.busy = true;
+    updateSaveStatus();
+    try {
+      const ref = dbApi.doc(path);
+      if (op.del) await ref.delete(); else await ref.set(op.data);
+      lastSavedAt = new Date();
+      saveError = "";
+    } catch (err) {
+      const code = err && err.code;
+      if (code === "unavailable" && !op.retried && !w.op) {
+        op.retried = true;
+        w.op = op;
+        w.busy = false;
+        setTimeout(() => flush(path), 600 + Math.random() * 900);
+        return;
+      }
+      handleWriteError(code, path);
+    }
+    w.busy = false;
+    if (w.op && !w.timer) flush(path);
+    updateSaveStatus();
+  }
+  function flushAll() {
+    Object.keys(writers).forEach(path => {
+      const w = writers[path];
+      if (w.timer) { clearTimeout(w.timer); w.timer = null; flush(path); }
+    });
+  }
+  function isPending(path) { const w = writers[path]; return !!(w && (w.busy || w.op)); }
+  function anyPending() { return Object.keys(writers).some(isPending); }
+
+  function handleWriteError(code, path) {
+    if (code === "invalid_argument" || code === "not_granted" || code === "revoked") {
+      setReadOnly();
+    } else if (code === "quota_exceeded") {
+      saveError = "storage_full_short";
+      showNotice(tr("storage_full"));
+    } else {
+      saveError = "save_failed_short";
+      showNotice(tr("save_failed"));
+    }
+    resyncDoc(path);
+  }
+  // After a refused write, reload that document so the screen shows what is really stored.
+  async function resyncDoc(path) {
+    if (!dbApi) return;
+    try {
+      const snap = await dbApi.doc(path).get();
+      const [coll, id] = path.split("/");
+      const store = coll === "events" ? EV : MK;
+      if (!snap.exists) delete store[id];
+      else store[id] = coll === "events" ? normEvent(id, snap.data()) : normMk(snap.data());
+      scheduleRender();
+    } catch (e) {}
+  }
+  function setReadOnly() {
+    if (!canWrite) return;
+    canWrite = false;
+    document.body.classList.add("read-only");
+    showNotice(tr("view_only_notice"));
+    scheduleRender();
+  }
+  function showNotice(text) {
+    noticeEl.textContent = text;
+    noticeEl.hidden = !text;
+  }
+  function updateSaveStatus() {
+    let kind = "";
+    let text = "";
+    if (!dbResolved) { kind = "pending"; text = tr("connecting"); }
+    else if (!dbApi) { kind = "local"; text = tr("not_connected"); }
+    else if (!canWrite) { kind = "local"; text = tr("view_only"); }
+    else if (anyPending()) { kind = "pending"; text = tr("saving"); }
+    else if (saveError) { kind = "error"; text = tr(saveError); }
+    else if (lastSavedAt) { text = tr("saved_at", { t: fmtStamp(lastSavedAt) }); }
+    else { text = tr("live_sync"); }
+    saveStatusEl.className = `save-status ${kind}`;
+    saveStatusEl.textContent = text;
+    saveStatusEl.title = text;
+  }
+
+  function saveEvent(e, delay) {
+    e.updatedAt = new Date().toISOString();
+    e.updatedBy = myId || "";
+    saveDoc("events/" + e.id, bodyOf(e), delay);
+  }
+  function saveMk(id, delay) { saveDoc("marketing/" + id, mkForWrite(id), delay); }
+  function newDocId(coll) {
+    if (dbApi) { try { return dbApi.collection(coll).doc().id; } catch (e) {} }
+    return "l" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+
+  // ---------- Live sync ----------
+  function watch(coll, store, norm) {
+    dbApi.collection(coll).onSnapshot(snap => {
+      let changed = !loaded[coll];
+      loaded[coll] = true;
+      snap.docChanges().forEach(ch => {
+        const id = ch.doc.id;
+        if (isPending(coll + "/" + id)) return;
+        if (ch.type === "removed") {
+          if (store[id]) { delete store[id]; changed = true; }
+          return;
+        }
+        const next = norm(id, ch.doc.data());
+        if (!store[id] || stable(store[id]) !== stable(next)) { store[id] = next; changed = true; }
+      });
+      if (changed) scheduleRender();
+    }, err => {
+      if (err && err.code === "unavailable") { setTimeout(() => watch(coll, store, norm), 2000); return; }
+      if (err && err.code === "revoked") { setReadOnly(); return; }
+      showNotice(tr("load_failed"));
+    });
+  }
+
+  // ---------- Rendering ----------
+  let renderQueued = false;
+  let mainDirty = false;
+  function scheduleRender() {
+    if (renderQueued) return;
+    renderQueued = true;
+    setTimeout(() => { renderQueued = false; renderAll(); }, 0);
+  }
+  // A field someone is typing in is never re-rendered underneath them; the main panel catches up on blur.
+  function isEditingText() {
+    const a = document.activeElement;
+    return !!(a && a.closest && a.closest(".main-panel") &&
+      a.matches('input:not([type="checkbox"]):not([type="file"]), select, textarea'));
+  }
+  function renderAll() {
+    applyLangStatic();
+    if (!allLoaded()) { renderLoading(); return; }
+    ensureSelections();
+    refreshSummary();
+    if (isEditingText()) mainDirty = true;
+    else { mainDirty = false; applyMain(); }
+    updateSaveStatus();
+  }
+  function renderLoading() {
+    sideListEl.innerHTML = `<p class="side-loading">${tr("loading")}</p>`;
+    updateSaveStatus();
+  }
+  function refreshSummary() {
+    renderYearTabs();
+    renderSidePanel();
+    applySide();
+    renderNextActions();
+  }
+
+  function yearsList() {
+    const ys = new Set();
+    liveEvents().forEach(e => { if (e.start) ys.add(e.start.slice(0, 4)); });
+    return Array.from(ys).sort();
+  }
+  function renderYearTabs() {
+    const ys = yearsList();
+    if (filterState.year !== "all" && !ys.includes(filterState.year)) {
+      const thisYear = String(today.getFullYear());
+      filterState.year = ys.includes(thisYear) ? thisYear : (ys[0] || "all");
+    }
+    const btn = (value, label) => {
+      const on = filterState.year === value;
+      return `<button type="button" class="seg-btn${on ? " active" : ""}" data-value="${value}" aria-pressed="${on}">${label}</button>`;
+    };
+    yearSegEl.innerHTML = btn("all", tr("all_years")) + ys.map(y => btn(y, lang === "en" ? y : `${y}년`)).join("");
+  }
+  function matchesYear(e) { return filterState.year === "all" || !e.start || e.start.slice(0, 4) === filterState.year; }
+  function monthLabel(year, month, withYear) {
+    if (!month) return "";
+    if (lang === "en") {
+      const m = MONTH_EN[Number(month) - 1] || month;
+      return withYear ? `${m} ${year}` : m;
+    }
+    return withYear ? `${year}년 ${month}월` : `${month}월`;
+  }
+
+  // Always the same "사전 정보" view regardless of which tab is open on the right —
+  // this rail is a fixed directory, not a per-page summary.
+  // Groups the rail by month (like 전사 업무 일정's grouping), independent of which page is open.
+  function renderSidePanel() {
+    sideTitleEl.textContent = tr("side_list_title");
+    const events = liveEvents();
+    const rows = [];
+    let lastKey = null;
+    let monthColor = MONTH_COLORS[MONTH_COLORS.length - 1];
+    let colorIdx = -1;
+    events.forEach(e => {
+      const key = e.start ? e.start.slice(0, 7) : "none";
+      if (key !== lastKey) {
+        lastKey = key;
+        colorIdx = (colorIdx + 1) % MONTH_COLORS.length;
+        monthColor = MONTH_COLORS[colorIdx];
+        const year = key === "none" ? "" : key.slice(0, 4);
+        const month = key === "none" ? "" : String(Number(key.slice(5)));
+        // Full "YYYY년 M월" only when years are mixed (연도 필터 "전체"); the segmented
+        // control above already says the year otherwise, so just "M월" there.
+        const label = key === "none" ? tr("side_month_none") : monthLabel(year, month, false);
+        rows.push(`<p class="side-month" data-year="${year}" data-month="${month}"><span class="side-month-label">${label}</span></p>`);
+      }
+      const diff = startDiff(e);
+      let dateLine = evDates(e);
+      if (e.status === "cancelled") dateLine += `<span class="side-state cancelled">${STATUS_LABEL.cancelled[lang]}</span>`;
+      rows.push(`<div class="side-item${e.status === "cancelled" ? " is-cancelled" : ""}" data-event="${escAttr(e.id)}" data-year="${e.start ? e.start.slice(0, 4) : ""}" style="--month-color:${monthColor}" tabindex="0" role="button" aria-label="${escAttr(evName(e))}, ${ddayLabel(diff)}">
+        ${logoHtml(e, "sm")}
+        <p class="side-name">${escapeHtml(evName(e))}</p>
+        <span class="side-date">${dateLine}</span>
+        <span class="dday ${ddayClass(diff)}">${ddayLabel(diff)}</span>
+      </div>`);
+    });
+    sideListEl.innerHTML = rows.join("") || `<p class="side-loading">${tr(offline ? "needs_login_empty" : "side_empty")}</p>`;
+  }
+  function applySide() {
+    let visibleCount = 0;
+    const active = activeId();
+    sideListEl.querySelectorAll(".side-item").forEach(el => {
+      const e = EV[el.dataset.event];
+      const visible = !!e && matchesYear(e);
+      el.hidden = !visible;
+      if (visible) visibleCount++;
+      el.classList.toggle("active", active !== null && el.dataset.event === active);
+    });
+    // The DOM's actual first .side-month isn't always the first one a given year
+    // filter shows (e.g. filtering to 2027 skips the 2026 groups before it), so the
+    // "no extra gap under the segmented control" treatment has to follow whichever
+    // group is first VISIBLE, not just :first-child.
+    let firstVisibleMonth = null;
+    sideListEl.querySelectorAll(".side-month").forEach(el => {
+      const y = el.dataset.year;
+      const visible = filterState.year === "all" || !y || y === filterState.year;
+      el.hidden = !visible;
+      if (y) {
+        const label = el.querySelector(".side-month-label");
+        label.textContent = monthLabel(y, el.dataset.month, filterState.year === "all");
+      }
+      if (visible && !firstVisibleMonth) firstVisibleMonth = el;
+      el.classList.remove("is-first");
+    });
+    if (firstVisibleMonth) firstVisibleMonth.classList.add("is-first");
+    sidePanelSubEl.textContent = tr("side_sort_count", { n: visibleCount });
+  }
+
+  // Collapsed or not is a per-viewer convenience, remembered in this browser only.
+  const NEXT_KEY = "expo-next-collapsed";
+  let nextCollapsed = false;
+  try { nextCollapsed = localStorage.getItem(NEXT_KEY) === "1"; } catch (e) {}
+  const CHEVRON = '<svg class="next-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>';
+  function nextHeadHtml(summary) {
+    return `<button type="button" class="next-toggle" aria-expanded="${!nextCollapsed}" aria-controls="next-actions-body">
+      <span class="next-actions-title">${tr("next_actions_title")}</span>
+      <span class="next-summary">${summary}</span>
+      ${CHEVRON}
+    </button>`;
+  }
+  function applyNextCollapsed() {
+    const body = document.getElementById("next-actions-body");
+    if (body) body.hidden = nextCollapsed;
+    const btn = nextActionsEl.querySelector(".next-toggle");
+    if (btn) btn.setAttribute("aria-expanded", String(!nextCollapsed));
+    nextActionsEl.classList.toggle("is-collapsed", nextCollapsed);
+  }
+
+  // Every open task across active exhibitions, soonest deadline first.
+  function actionItems() {
+    const items = [];
+    liveEvents().filter(isActive).forEach(e => {
+      const eventDiff = startDiff(e);
+      const ended = isEnded(e);
+      const endDiff = evEnd(e) ? daysUntil(evEnd(e)) : null;
+      TASKS.forEach(t => {
+        if (isDone(e.id, t.key)) return;
+        if (ended && t.phase === "before") return;
+        const due = dueInfo(e.id, t.key);
+        const diff = due ? due.days : (ended ? endDiff : eventDiff);
+        if (diff === null) return;
+        items.push({ id: e.id, name: evName(e), label: t.label[lang], diff: diff, due: due, ended: ended });
+      });
+    });
+    return items.sort((a, b) => a.diff - b.diff);
+  }
+  function renderNextActions() {
+    const items = actionItems();
+    const top = items.slice(0, 6);
+    if (!items.length) {
+      nextActionsEl.innerHTML = nextHeadHtml(`<span class="next-sum">${tr("next_all_done")}</span>`) +
+        `<div class="next-body" id="next-actions-body"><p class="next-actions-empty">${tr("next_empty")}</p></div>`;
+      applyNextCollapsed();
+      return;
+    }
+    const late = items.filter(i => i.due && i.due.overdue).length;
+    const soon = items.filter(i => i.diff >= 0 && i.diff <= 7).length;
+    const summary = (late ? `<span class="next-sum late">${tr("next_late_n", { n: late })}</span>` : "") +
+      `<span class="next-sum">${tr("next_soon_n", { n: soon })}</span>`;
+    const rowsHtml = top.map(item => {
+      let chip = `<span class="dday ${ddayClass(item.diff)}">${ddayLabel(item.diff)}</span>`;
+      let basis = `<span class="next-action-basis">${tr("next_expo_basis")}</span>`;
+      if (item.due) {
+        if (item.due.overdue) chip = `<span class="dday urgent">${tr("days_late", { n: Math.abs(item.due.days) })}</span>`;
+        basis = `<span class="next-action-basis">${tr("next_target", { d: fmtKDate(item.due.date) })}</span>`;
+      } else if (item.ended) {
+        chip = `<span class="dday soon">${tr("next_end_after", { n: Math.abs(item.diff) })}</span>`;
+        basis = `<span class="next-action-basis">${tr("next_expo_end_basis")}</span>`;
+      }
+      return `<div class="next-action-row" data-event="${escAttr(item.id)}" role="button" tabindex="0">
+        ${chip}
+        <span class="next-action-text"><strong>${escapeHtml(item.name)}</strong> · ${escapeHtml(item.label)}</span>
+        ${basis}
+      </div>`;
+    }).join("");
+    nextActionsEl.innerHTML = nextHeadHtml(summary) + `
+      <div class="next-body" id="next-actions-body">
+        <p class="next-actions-sub">${tr("next_sub", { a: items.length, b: top.length })}</p>
+        ${rowsHtml}
+      </div>`;
+    applyNextCollapsed();
+  }
+
+  // Exhibition detail: shared header, then the body of whichever sheet is active.
+  function renderDetail(id) {
+    const e = EV[id];
+    detailEl.innerHTML = `
+      <div class="detail-head" id="detail-head-block">${detailHeadHtml(e, id)}</div>
+      <div class="detail-body">${detailTab === "checklist" ? checklistTabHtml(e, id) : infoTabHtml(e)}</div>
+    `;
+    if (detailTab === "info") { markMissing(e); fillNames(); }
+  }
+
+  function detailHeadHtml(e, id) {
+    const done = countDone(id);
+    const state = e.status === "cancelled" ? "" : eventState(e);
+    const c = completeness(e);
+    const links = [[tr("site_label"), e.site], [tr("link_label"), e.link]]
+      .map(([label, raw]) => { const u = safeUrl(raw); return u ? `<a class="info-link" href="${escAttr(u)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>` : ""; })
+      .filter(Boolean).join("");
+    const boothPill = (label, value, missingKey) => value
+      ? `<span class="booth-pill"><span class="booth-pill-label">${label}</span><b>${escapeHtml(value)}</b></span>`
+      : `<span class="booth-pill empty"><span class="booth-pill-label">${tr(missingKey)}</span></span>`;
+    const lineupPill = e.lineup.length
+      ? `<span class="booth-pill lineup"><span class="booth-pill-label">${tr("lineup_label")}</span>${e.lineup.map(n => `<span class="lineup-chip static">${escapeHtml(n)}</span>`).join("")}</span>`
+      : `<span class="booth-pill empty"><span class="booth-pill-label">${tr("lineup_missing")}</span></span>`;
+    return `
+      <div class="detail-head-row">
+        ${logoHtml(e, "lg")}
+        <div class="detail-head-main">
+          <p class="detail-name">${escapeHtml(evName(e))}</p>
+          <p class="detail-meta ev-meta">
+            ${evMetaHtml(e, true, state ? `<span class="side-state ${state}">${STATE_LABEL[state][lang]}</span>` : "")}
+          </p>
+        </div>
+        ${detailTab === "info"
+          ? `<span class="detail-ring" aria-label="${escAttr(tr('pre_info_progress', { a: c.done, b: c.total }))}">${ringSvg(c.done, c.total, c.done === c.total ? "done" : "", 64, true)}</span>`
+          : `<span class="detail-ring" aria-label="${escAttr(tr('ready_progress', { a: done, b: TASKS.length }))}">${ringSvg(done, TASKS.length, state, 64, true)}</span>`}
+      </div>
+      <div class="booth-pills">
+        ${boothPill(tr("booth_no"), e.boothNo.trim(), "booth_no_missing")}
+        ${boothPill(tr("booth_size"), boothSizeText(e), "booth_size_missing")}
+        ${boothPill(tr("booth_type"), e.boothType ? trLabel(e.boothType) : "", "booth_type_missing")}
+        ${lineupPill}
+      </div>
+      ${e.boothNote.trim() || links ? `<p class="detail-meta-row"><b>${tr("note_and_files")}</b> ${escapeHtml(e.boothNote.trim())}${links ? `<span class="info-links">${links}</span>` : ""}</p>` : ""}
+      <div class="goto-row">
+        <button type="button" class="goto-btn secondary rg-back">${tr("back_to_list")}</button>
+      </div>
+    `;
+  }
+
+  function checklistTabHtml(e, id) {
+    const before = TASKS.filter(t => t.phase === "before");
+    const after = TASKS.filter(t => t.phase === "after");
+    const doneIn = list => list.filter(t => isDone(id, t.key)).length;
+
+    function taskRow(t) {
+      const checked = isDone(id, t.key);
+      const due = dueInfo(id, t.key);
+      const date = due
+        ? `<span class="task-date">${fmtKDate(due.date)}</span>`
+        : `<span class="task-date none">${t.due === "sales" ? tr("due_unset_sales") : tr("unset")}</span>`;
+      const status = checked
+        ? `<span class="task-done-mark">${tr("done")}</span>`
+        : due ? dueChipHtml(due.days) : "";
+      const late = !checked && due && due.overdue ? " is-late" : "";
+      // Files already attached (or mid-upload) get the full thumbnail strip below the row;
+      // an empty task just gets a small inline attach icon so it doesn't cost a whole extra row.
+      const hasFiles = t.images && (imagesOf(id, t.key).length > 0 || (uploading[id + ":" + t.key] || 0) > 0);
+      const strip = t.images && hasFiles ? imageStripHtml(id, t.key) : "";
+      const inlineAttach = t.images && !hasFiles && canUpload() ? imageStripInner(id, t.key, true) : "";
+      return `<div class="task-row${late}${checked ? " is-done" : ""}${inlineAttach ? " has-attach" : ""}">
+        <label class="task-row-main">
+          <input type="checkbox" class="task-input" data-event="${escAttr(id)}" data-task="${t.key}" ${checked ? "checked" : ""}>
+          <span class="task-box"></span>
+          <span class="task-text"><span class="task-label">${t.full[lang]}</span></span>
+          ${date}
+          <span class="task-status">${status}</span>
+        </label>
+        ${strip}${inlineAttach}
+      </div>`;
+    }
+    const phaseList = (title, list) => `<div class="phase-col">
+        <p class="detail-section-title">${title} <span class="detail-section-count">${tr("complete_count", { a: doneIn(list), b: list.length })}</span></p>
+        <div class="task-table">${list.map(taskRow).join("")}</div>
+      </div>`;
+
+    return `
+      <div class="detail-section phase-grid">
+        ${phaseList(tr("phase_before"), before)}
+        ${phaseList(tr("phase_after"), after)}
+      </div>
+      <div class="detail-section">
+        <p class="detail-section-title">${tr("marketing_memo")}</p>
+        <textarea class="detail-note" data-event="${escAttr(id)}" placeholder="${escAttr(tr('memo_placeholder'))}">${escapeHtml(mkOf(id).note)}</textarea>
+      </div>
+    `;
+  }
+
+  // ---------- Checklist images (비포/애프터 이블) ----------
+  const IMAGE_TYPES = ["image/png", "image/jpeg", "image/gif", "image/webp"];
+  const MAX_IMAGE_BYTES = 20 * 1024 * 1024;
+  const localAssetUrls = {};
+  const uploading = {};
+  function canUpload() { return !!assetsApi && canWrite; }
+  // Uploaded this visit: the url upload() returned; otherwise the platform path every view can resolve.
+  function assetSrc(assetId) { return localAssetUrls[assetId] || (window.__ASSET_FILES && window.__ASSET_FILES[assetId]) || "/_blob/" + encodeURIComponent(assetId); }
+  // ---------- Exhibition logos: the event's own mark on a white tile, initials until one is set ----------
+  const LOGO_TYPES = IMAGE_TYPES.concat("image/svg+xml");
+  function monogram(e) {
+    const name = evName(e).replace(/\d+/g, "").trim();
+    const caps = name.match(/[A-Z]/g) || [];
+    if (caps.length >= 2) return caps.slice(0, 2).join("");
+    const words = name.split(/[\s·\-]+/).filter(Boolean);
+    if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
+    return name.slice(0, 2).toUpperCase();
+  }
+  function logoHtml(e, size) {
+    const mono = escapeHtml(monogram(e));
+    return e.logo
+      ? `<span class="ev-logo ${size}" data-mono="${mono}"><img src="${escAttr(assetSrc(e.logo))}" alt="" loading="lazy"></span>`
+      : `<span class="ev-logo is-mono ${size}" aria-hidden="true">${mono}</span>`;
+  }
+  async function uploadLogo(id, file, pickEl) {
+    const e = EV[id];
+    if (!canUpload() || !e || !file) return;
+    if (!LOGO_TYPES.includes(file.type) || file.size > MAX_IMAGE_BYTES) {
+      flashNotice(tr(file.size > MAX_IMAGE_BYTES ? UPLOAD_ERRORS.too_large : UPLOAD_ERRORS.unsupported_type));
+      return;
+    }
+    if (pickEl) pickEl.firstChild.textContent = tr("logo_uploading");
+    try {
+      const res = await uploadOne(file);
+      localAssetUrls[res.id] = res.url;
+      e.logo = res.id;
+      saveEvent(e);
+    } catch (err) {
+      const code = err && err.code;
+      if (code === "capability_disabled" || code === "capability_removed" || code === "not_granted") assetsApi = null;
+      flashNotice(UPLOAD_ERRORS[code] ? tr(UPLOAD_ERRORS[code]) : tr("err_upload_generic"));
+    }
+    refreshSummary();
+    renderMain();
+  }
+  function imagesOf(id, key) { return mkOf(id).images[key] || []; }
+  function imageStripInner(id, key, inline) {
+    const imgs = imagesOf(id, key);
+    const busy = uploading[id + ":" + key] || 0;
+    const thumbs = imgs.map(img =>
+      `<button type="button" class="img-thumb" data-event="${escAttr(id)}" data-task="${key}" data-img="${escAttr(img.id)}" title="${escAttr(img.name || tr('image_default_name'))}">` +
+      `<img src="${escAttr(assetSrc(img.id))}" alt="${escAttr(img.name || tr('image_default_name'))}" loading="lazy"></button>`).join("");
+    const pending = Array.from({ length: busy }, () => `<span class="img-thumb img-uploading" aria-label="${escAttr(tr('uploading'))}">${tr("uploading_ellipsis")}</span>`).join("");
+    const add = canUpload()
+      ? `<label class="img-add${inline ? " img-add-inline" : ""}" title="${escAttr(tr('file_add_tooltip'))}" aria-label="${escAttr(tr('file_add'))}">${ATTACH_ICON}<input type="file" class="img-file" data-event="${escAttr(id)}" data-task="${key}" accept="${IMAGE_TYPES.join(",")}" multiple></label>`
+      : "";
+    return thumbs + pending + add;
+  }
+  function imageStripHtml(id, key) {
+    const inner = imageStripInner(id, key);
+    if (!inner) return "";
+    return `<div class="task-images" data-event="${escAttr(id)}" data-task="${key}"${canUpload() ? " data-drop" : ""}>${inner}</div>`;
+  }
+  // Whether a task's attachments should render as the full below-row strip changes the row's
+  // DOM shape (strip appears/disappears, the inline icon toggles), so that transition needs a
+  // real re-render; only a same-shape update (new thumbnail, upload progress) can patch in place.
+  function refreshImageStrip(id, key) {
+    const hasFiles = imagesOf(id, key).length > 0 || (uploading[id + ":" + key] || 0) > 0;
+    const strip = mainPanelEl.querySelector(`.task-images[data-event="${CSS.escape(id)}"][data-task="${key}"]`);
+    if (strip && strip.hasAttribute("data-keep")) { strip.innerHTML = imageStripInner(id, key); return; }
+    if (hasFiles === !!strip) { if (strip) strip.innerHTML = imageStripInner(id, key); return; }
+    if (detailTab === "checklist" && selectedId === id) applyMain();
+  }
+  let noticeTimer = null;
+  function flashNotice(text) {
+    showNotice(text);
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => { if (noticeEl.textContent === text) showNotice(""); }, 7000);
+  }
+  const UPLOAD_ERRORS = {
+    too_large: "err_too_large",
+    unsupported_type: "err_unsupported_type",
+    quota_or_state: "err_quota",
+    rate_limited: "err_rate_limited",
+    upstream_auth: "err_upstream_auth",
+    not_granted: "err_not_granted"
+  };
+  async function uploadOne(file) {
+    try { return await assetsApi.upload(file); }
+    catch (err) {
+      if (err && err.code === "store_unavailable") {
+        await new Promise(r => setTimeout(r, 800 + Math.random() * 800));
+        return assetsApi.upload(file);
+      }
+      throw err;
+    }
+  }
+  async function uploadImages(id, key, fileList) {
+    if (!canUpload() || !EV[id]) return;
+    const files = Array.from(fileList || []);
+    const ok = files.filter(f => IMAGE_TYPES.includes(f.type) && f.size > 0 && f.size <= MAX_IMAGE_BYTES);
+    if (ok.length < files.length) flashNotice(tr(files.some(f => f.size > MAX_IMAGE_BYTES) ? UPLOAD_ERRORS.too_large : UPLOAD_ERRORS.unsupported_type));
+    const slot = id + ":" + key;
+    for (const file of ok) {
+      uploading[slot] = (uploading[slot] || 0) + 1;
+      refreshImageStrip(id, key);
+      try {
+        const res = await uploadOne(file);
+        localAssetUrls[res.id] = res.url;
+        const m = mkForWrite(id);
+        m.images[key] = (m.images[key] || []).concat({
+          id: res.id, name: (file.name || tr("image_default_name")).slice(0, 120), addedAt: new Date().toISOString(), addedBy: myId || ""
+        });
+        saveMk(id);
+      } catch (err) {
+        const code = err && err.code;
+        if (code === "capability_disabled" || code === "capability_removed" || code === "not_granted") assetsApi = null;
+        flashNotice(UPLOAD_ERRORS[code] ? tr(UPLOAD_ERRORS[code]) : tr("err_upload_generic"));
+      }
+      uploading[slot] -= 1;
+      refreshImageStrip(id, key);
+    }
+  }
+
+  // Full-size viewer
+  const viewerEl = document.getElementById("img-viewer");
+  const viewerImg = document.getElementById("img-viewer-img");
+  const viewerName = document.getElementById("img-viewer-name");
+  const viewerOpen = document.getElementById("img-viewer-open");
+  const viewerDel = document.getElementById("img-viewer-del");
+  let viewing = null;
+  function openViewer(id, key, assetId) {
+    const img = imagesOf(id, key).find(x => x.id === assetId);
+    if (!img) return;
+    viewing = { id: id, key: key, assetId: assetId };
+    const src = assetSrc(assetId);
+    viewerImg.src = src;
+    viewerImg.alt = img.name || tr("image_default_name");
+    viewerName.textContent = `${evName(EV[id])} · ${TASK_BY_KEY[key].label[lang] || TASK_BY_KEY[key].label.ko}${img.name ? " · " + img.name : ""}`;
+    viewerOpen.href = src;
+    viewerDel.hidden = !canUpload();
+    viewerDel.classList.remove("armed");
+    viewerDel.textContent = tr("delete");
+    if (typeof viewerEl.showModal === "function") viewerEl.showModal(); else viewerEl.setAttribute("open", "");
+  }
+  function closeViewer() {
+    viewing = null;
+    if (typeof viewerEl.close === "function") viewerEl.close(); else viewerEl.removeAttribute("open");
+  }
+  document.getElementById("img-viewer-close").addEventListener("click", closeViewer);
+  viewerEl.addEventListener("click", ev => { if (ev.target === viewerEl) closeViewer(); });
+  viewerDel.addEventListener("click", async () => {
+    if (!viewing || !canUpload()) return;
+    if (!armDelete(viewerDel, tr("confirm_delete_once_more"))) return;
+    const { id, key, assetId } = viewing;
+    const m = mkForWrite(id);
+    m.images[key] = (m.images[key] || []).filter(x => x.id !== assetId);
+    if (!m.images[key].length) delete m.images[key];
+    saveMk(id);
+    closeViewer();
+    refreshImageStrip(id, key);
+    try { await assetsApi.delete(assetId); } catch (e) {}
+  });
+
+  // ---------- 전시·학회 목록 ----------
+  function regRowHtml(e) {
+    const c = completeness(e);
+    const diff = startDiff(e);
+    const st = evStatus(e);
+    const meta = [KIND_LABEL[e.kind][lang], LOC_LABEL[e.location][lang]];
+    if (st === "cancelled" || st === "review") meta.push(STATUS_LABEL[st][lang]);
+    const dday = diff === null ? tr("date_unset") : ddayLabel(diff);
+    const cell = (cls, label, main, sub) =>
+      `<span class="rg-cell ${cls}"><span class="rg-cell-label">${label}</span><span class="rg-main">${main}</span>${sub ? `<span class="rg-sub">${sub}</span>` : ""}</span>`;
+    const size = boothSizeText(e);
+    return `<button type="button" class="rg-row${st === "cancelled" ? " is-cancelled" : ""}${st === "ended" ? " is-ended" : ""}" data-open="${escAttr(e.id)}">
+      ${cell("rg-c-date", tr("period_col"), evDates(e), dday)}
+      <span class="rg-cell rg-c-name"><span class="rg-cell-label">${tr("event_col")}</span>
+        <span class="rg-name-row">${logoHtml(e, "md")}<span class="rg-name-text"><span class="rg-main">${escapeHtml(evName(e))}</span><span class="rg-sub">${meta.join(" · ")}</span></span></span>
+      </span>
+      ${cell("rg-c-place", tr("place_col"), escapeHtml(e.venue.trim() || e.country.trim() || tr("unset")), e.venue.trim() ? escapeHtml(e.country.trim()) : "")}
+      ${cell("rg-c-booth", tr("booth_col"), e.boothNo.trim() ? escapeHtml(e.boothNo) : `<span class="rg-none">${tr("unset")}</span>`, size ? escapeHtml(size) : tr("booth_size_unset"))}
+      <span class="rg-cell rg-c-info">
+        <span class="rg-cell-label">${tr(detailTab === "info" ? "pre_info_col" : "checklist_col")}</span>
+        ${detailTab === "info" ? meterHtml(c.done, c.total) : meterHtml(countDone(e.id), TASKS.length, overdueCount(e.id) > 0)}
+      </span>
+    </button>`;
+  }
+  function meterHtml(done, total, late) {
+    const cls = done === total ? " done" : late ? " late" : "";
+    return `<span class="rg-meter"><span class="rg-meter-track"><span class="rg-meter-fill${cls}" style="width:${Math.round(done / total * 100)}%"></span></span><b>${done}/${total}</b></span>`;
+  }
+  function yearSegHtml() {
+    const yearBtn = (value, label) => `<button type="button" class="seg-btn${filterState.year === value ? " active" : ""}" data-year="${value}" aria-pressed="${filterState.year === value}">${label}</button>`;
+    return `<div class="seg rg-year-seg" role="group" aria-label="${escAttr(tr('year_col'))}">
+            ${yearBtn("all", tr("all_years"))}${yearsList().map(y => yearBtn(y, lang === "en" ? y : `${y}년`)).join("")}
+          </div>`;
+  }
+
+  // ---------- 이블라스트 모아보기: every exhibition's before/after e-blast images side by side ----------
+  const EBLAST_KEYS = { beforeEblast: "eb_before", afterEblast: "eb_after" };
+  function eblastCellHtml(e, key) {
+    return `<div class="eb-cell">
+        <span class="rg-cell-label">${tr(EBLAST_KEYS[key])}</span>
+        <div class="task-images eb-images" data-keep data-event="${escAttr(e.id)}" data-task="${key}"${canUpload() ? " data-drop" : ""} data-empty="${escAttr(tr("eb_none"))}">${imageStripInner(e.id, key)}</div>
+      </div>`;
+  }
+  function eblastRowHtml(e) {
+    const diff = startDiff(e);
+    return `<div class="eb-row">
+      <button type="button" class="eb-open rg-name-row" data-eb="${escAttr(e.id)}">
+        ${logoHtml(e, "md")}
+        <span class="rg-name-text"><span class="rg-main">${escapeHtml(evName(e))}</span>
+        <span class="rg-sub">${evDates(e)} · ${diff === null ? tr("date_unset") : ddayLabel(diff)}</span></span>
+      </button>
+      ${Object.keys(EBLAST_KEYS).map(k => eblastCellHtml(e, k)).join("")}
+    </div>`;
+  }
+  // With an exhibition picked in the rail, the gallery narrows to it (larger previews).
+  function renderEblast() {
+    const one = selectedId !== null && EV[selectedId] ? EV[selectedId] : null;
+    const all = liveEvents();
+    const list = one ? [one] : all.filter(matchesYear);
+    rgEl.innerHTML = `
+      <div class="co-head">
+        <div class="co-head-left">
+          <div class="dl-head-main">
+            <p class="detail-name">${one ? escapeHtml(evName(one)) : tr("eblast_title")}</p>
+          </div>
+          ${one ? "" : yearSegHtml()}
+        </div>
+        ${one ? `<button type="button" class="goto-btn secondary rg-back">${tr("eb_back")}</button>` : ""}
+      </div>
+      ${list.length ? `<div class="co-group eb-list${one ? " is-single" : ""}">
+          <div class="rg-table-head eb-head" aria-hidden="true"><span>${tr("event_col")}</span><span>${tr("eb_before")}</span><span>${tr("eb_after")}</span></div>
+          ${list.map(eblastRowHtml).join("")}</div>`
+        : `<p class="sheet-empty co-empty">${offline ? tr("needs_login_empty") : all.length ? tr("year_empty") : tr("year_none_short")}</p>`}
+    `;
+  }
+
+  function renderRegList() {
+    // Registering and archiving are the sales team's job, so only their sheet offers them.
+    const isInfo = detailTab === "info";
+    const all = liveEvents();
+    const list = all.filter(matchesYear);
+    // Date order throughout: finished exhibitions come first but fold away, so the table opens on what's next.
+    const upcoming = list.filter(e => !isEnded(e));
+    const ended = list.filter(isEnded);
+    const archived = isInfo ? sortEvents(Object.values(EV).filter(e => e.archived)) : [];
+    rgEl.innerHTML = `
+      <div class="co-head">
+        <div class="co-head-left">
+          <div class="dl-head-main">
+            <p class="detail-name">${tr(isInfo ? "registered_events" : "marketing_overview")}</p>
+          </div>
+          ${yearSegHtml()}
+        </div>
+        ${isInfo && !regAddOpen && !offline ? `<button type="button" class="rg-add-open needs-write">${tr("add_new_event")}</button>` : ""}
+      </div>
+      ${isInfo && regAddOpen ? `
+      <div class="rg-add">
+        <form class="rg-add-form" id="rg-add-form" autocomplete="off">
+          <p class="rg-add-title">${tr("new_event_title")}</p>
+          <div class="rg-grid">
+            <div class="rg-f w2"><label for="rg-new-name">${tr("event_name_label")} <i class="rg-req">${tr("required")}</i></label>
+              <input type="text" id="rg-new-name" class="booth-field" placeholder="${escAttr(tr('event_name_placeholder'))}" required></div>
+            <div class="rg-f"><label for="rg-new-kind">${tr("kind_label")}</label>
+              <select id="rg-new-kind" class="booth-field">${optionsHtml(["exhibition", "conference"], "exhibition", "", v => KIND_LABEL[v][lang])}</select></div>
+            <div class="rg-f"><label for="rg-new-location">${tr("domestic_intl_label")}</label>
+              <select id="rg-new-location" class="booth-field">${optionsHtml(["international", "domestic"], "international", "", v => LOC_LABEL[v][lang])}</select></div>
+            <div class="rg-f"><label for="rg-new-start">${tr("start_date")}</label><input type="date" id="rg-new-start" class="booth-field"></div>
+            <div class="rg-f"><label for="rg-new-end">${tr("end_date")}</label><input type="date" id="rg-new-end" class="booth-field"></div>
+          </div>
+          <p class="rg-add-error" id="rg-add-error" hidden></p>
+          <div class="rg-add-actions">
+            <button type="button" class="rg-add-cancel">${tr("cancel")}</button>
+            <button type="submit" class="co-close needs-write">${tr("register_and_fill")}</button>
+          </div>
+        </form>
+      </div>` : ""}
+      ${list.length ? `<div class="co-group rg-list">
+          <div class="rg-table-head" aria-hidden="true"><span>${tr("period_col")}</span><span>${tr("event_col")}</span><span>${tr("place_col")}</span><span>${tr("booth_col")}</span><span>${tr(isInfo ? "pre_info_col" : "checklist_col")}</span></div>
+          ${ended.length ? `
+          <button type="button" class="rg-ended-toggle" aria-expanded="${endedOpen}" aria-controls="rg-ended">
+            <svg class="rg-ended-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            <span>${tr("ended_group")}</span><span class="rg-ended-count">${ended.length}</span>
+          </button>
+          <div class="rg-ended" id="rg-ended"${endedOpen ? "" : " hidden"}>${ended.map(regRowHtml).join("")}</div>` : ""}
+          ${upcoming.length ? upcoming.map(regRowHtml).join("") : `<p class="rg-group-empty">${tr("upcoming_none")}</p>`}</div>`
+        : `<p class="sheet-empty co-empty">${offline ? tr("needs_login_empty") : all.length ? tr("year_empty") : tr("year_none_short")}</p>`}
+      ${archived.length ? `
+        <p class="co-month">${tr("archive_group")} <span>${tr("archive_hidden_note", { n: archived.length })}</span></p>
+        <div class="co-group">${archived.map(e => `
+          <div class="co-row is-done">
+            <span class="co-date"><b>${evDates(e)}</b></span>
+            <span class="co-main"><span class="co-name">${escapeHtml(evName(e))}</span></span>
+            <span class="co-actions"><button type="button" class="co-edit rg-restore needs-write" data-id="${escAttr(e.id)}">${tr("restore")}</button></span>
+          </div>`).join("")}</div>` : ""}
+    `;
+  }
+
+  function infoStatusHtml(e) {
+    const c = completeness(e);
+    return `<p class="rg-status">${c.missing.length
+      ? `${tr("missing_fields_prefix")} ${c.missing.map(f => `<span class="rg-miss">${f.label[lang]}</span>`).join("")}`
+      : `<span class="rg-ok">${tr("all_info_filled")}</span>`}</p>
+      ${e.updatedAt ? `<p class="rg-updated">${tr("last_updated", { t: fmtStamp(e.updatedAt) })}${e.updatedBy ? ` · <span data-uid="${escAttr(e.updatedBy)}"></span>` : ""}</p>` : ""}`;
+  }
+  function infoTabHtml(e) {
+    const id = e.id;
+    const f = field => `rg-${field}`;
+    const field = (key, label, input, opts) => {
+      opts = opts || {};
+      return `<div class="rg-f${opts.w ? " w" + opts.w : ""}"${opts.req ? ` data-req="${opts.req}"` : ""}>
+        <label for="${f(key)}">${label}${opts.req ? ` <i class="rg-req">${tr("required")}</i>` : ""}</label>${input}</div>`;
+    };
+    const text = (key, placeholder) =>
+      `<input type="text" id="${f(key)}" class="booth-field rg-field" data-field="${key}" value="${escAttr(e[key])}" placeholder="${escAttr(placeholder || "")}" autocomplete="off">`;
+    const numIn = (key, placeholder) =>
+      `<input type="number" id="${f(key)}" class="booth-field rg-field" data-field="${key}" value="${escAttr(e[key])}" placeholder="${escAttr(placeholder || "")}" min="0" step="0.5" inputmode="decimal">`;
+    const date = key => `<input type="date" id="${f(key)}" class="booth-field rg-field" data-field="${key}" value="${escAttr(e[key])}">`;
+    const select = (key, list, emptyLabel, labelOf) =>
+      `<select id="${f(key)}" class="booth-field rg-field" data-field="${key}">${optionsHtml(list, e[key], emptyLabel, labelOf)}</select>`;
+    const linkIn = (key, placeholder) => {
+      const u = safeUrl(e[key]);
+      return `<div class="link-row">${text(key, placeholder)}<a class="link-open" id="${f(key)}-open" href="${escAttr(u || "#")}" target="_blank" rel="noopener noreferrer"${u ? "" : " hidden"}>${tr("open_link")}</a></div>`;
+    };
+    const autoSqm = e.boothW && e.boothD ? tr("auto_calc_value", { n: Math.round(e.boothW * e.boothD * 10) / 10 }) : tr("auto_calc_wd");
+
+    return `
+      <div id="info-status-block">${infoStatusHtml(e)}</div>
+      <div class="detail-section">
+        <p class="detail-section-title">${tr("basic_info")}</p>
+        <div class="logo-field">
+          ${logoHtml(e, "md")}
+          <div class="logo-field-body">
+            <span class="logo-field-label">${tr("logo_label")}</span>
+            ${canUpload() ? `<div class="logo-actions">
+              <label class="goto-btn secondary logo-pick">${tr(e.logo ? "logo_change" : "logo_upload")}<input type="file" class="logo-file" data-event="${escAttr(id)}" accept="${LOGO_TYPES.join(",")}"></label>
+              ${e.logo ? `<button type="button" class="goto-btn secondary logo-remove" data-event="${escAttr(id)}">${tr("logo_remove")}</button>` : ""}
+            </div>` : ""}
+            <span class="logo-hint">${tr("logo_hint")}</span>
+          </div>
+        </div>
+        <div class="rg-grid">
+          ${field("name", tr("event_name_label"), text("name", `${tr("eg")} K-Beauty Expo 2026`), { w: 2, req: "name" })}
+          ${field("kind", tr("kind_label"), select("kind", ["exhibition", "conference"], "", v => KIND_LABEL[v][lang]))}
+          ${field("status", tr("progress_status"), select("status", ["confirmed", "review", "cancelled"], "", v => STATUS_LABEL[v][lang]))}
+          ${field("start", tr("start_date"), date("start"), { req: "dates" })}
+          ${field("end", tr("end_date"), date("end"), { req: "dates" })}
+          ${field("location", tr("domestic_intl_label"), select("location", ["domestic", "international"], "", v => LOC_LABEL[v][lang]))}
+          ${field("country", tr("country_city"), text("country", tr("country_city_placeholder")), { req: "place" })}
+          ${field("venue", tr("venue_field"), text("venue", tr("venue_placeholder")), { w: 4, req: "place" })}
+        </div>
+      </div>
+      <div class="detail-section">
+        <p class="detail-section-title">${tr("booth_section")}</p>
+        <div class="rg-grid">
+          ${field("boothNo", tr("booth_no"), text("boothNo", tr("booth_no_placeholder")), { req: "boothNo" })}
+          ${field("boothType", tr("booth_type"), select("boothType", [""].concat(BOOTH_TYPES), tr("unset"), v => trLabel(v)))}
+          ${field("boothW", tr("width_m"), numIn("boothW", `${tr("eg")} 6`), { req: "boothSize" })}
+          ${field("boothD", tr("depth_m"), numIn("boothD", `${tr("eg")} 3`), { req: "boothSize" })}
+          ${field("boothSqm", tr("area_sqm"), numIn("boothSqm", autoSqm))}
+          ${field("boothNote", tr("booth_note_field"), text("boothNote", tr("booth_note_placeholder")), { w: 3 })}
+        </div>
+      </div>
+      <div class="detail-section">
+        <p class="detail-section-title">${tr("marketing_deadline_section")}</p>
+        <p class="detail-section-hint">${tr("marketing_deadline_hint")}</p>
+        <div class="rg-grid">
+          ${field("boothDue", tr("booth_deadline_field"), date("boothDue"), { w: 2, req: "boothDue" })}
+          ${field("owner", tr("sales_owner"), text("owner", tr("sales_owner_placeholder")), { w: 2 })}
+        </div>
+      </div>
+      <div class="detail-section">
+        <div class="rg-f" data-req="lineup">
+          <label class="detail-section-title rg-section-label" for="booth-lineup-input">${tr("lineup_label")} <i class="rg-req">${tr("required")}</i></label>
+          <p class="detail-section-hint">${tr("lineup_input_hint")}</p>
+          <div class="chip-input-wrap">
+            <span id="lineup-chips">${lineupChipsHtml(e.lineup)}</span>
+            <input type="text" id="booth-lineup-input" class="chip-input" data-event="${escAttr(id)}" placeholder="${escAttr(tr('lineup_input_placeholder'))}" autocomplete="off">
+          </div>
+        </div>
+      </div>
+      <div class="detail-section">
+        <p class="detail-section-title">${tr("reference_section")}</p>
+        <div class="rg-grid">
+          ${field("site", tr("official_site_field"), linkIn("site", "https://…"), { w: 2 })}
+          ${field("link", tr("reference_link_field"), linkIn("link", tr("reference_link_placeholder")), { w: 2 })}
+          ${field("memo", tr("memo_field"), `<textarea id="${f("memo")}" class="booth-field rg-field rg-memo" data-field="memo" placeholder="${escAttr(tr('memo_field_placeholder'))}">${escapeHtml(e.memo)}</textarea>`, { w: 4 })}
+        </div>
+      </div>
+      <div class="rg-danger">
+        <button type="button" class="dl-del rg-archive needs-write">${tr("archive_this_event")}</button>
+        <span>${tr("archive_hint")}</span>
+      </div>
+    `;
+  }
+  function markMissing(e) {
+    const missing = new Set(completeness(e).missing.map(fl => fl.key));
+    detailEl.querySelectorAll("[data-req]").forEach(el => el.classList.toggle("is-missing", missing.has(el.dataset.req)));
+  }
+  function refreshDetailHeader(e) {
+    const head = document.getElementById("detail-head-block");
+    if (head) head.innerHTML = detailHeadHtml(e, e.id);
+    const status = document.getElementById("info-status-block");
+    if (status) status.innerHTML = infoStatusHtml(e);
+    markMissing(e);
+    fillNames();
+  }
+  function lineupChipsHtml(lineup) {
+    return lineup.map((name, i) =>
+      `<span class="lineup-chip">${escapeHtml(name)}<button type="button" class="lineup-remove needs-write" data-index="${i}" aria-label="${escAttr(tr("remove_item", { name: name }))}">×</button></span>`
+    ).join("");
+  }
+  // Names are resolved per viewer at render time; only user ids are stored.
+  async function fillNames() {
+    const els = Array.from(document.querySelectorAll("[data-uid]"));
+    if (!els.length) return;
+    if (!userApi) { els.forEach(el => { el.textContent = tr("team_member_fallback"); }); return; }
+    try {
+      const ids = Array.from(new Set(els.map(el => el.dataset.uid)));
+      const ps = await userApi.profiles(ids);
+      els.forEach(el => { const p = ps[el.dataset.uid]; el.textContent = (p && p.name) || tr("team_member_fallback"); });
+    } catch (e) {}
+  }
+
+  // ---------- Rendering ----------
+  // Updates the handful of static (non-re-rendered) DOM text nodes to the active language.
+  // Everything else is regenerated by the normal render functions, which read tr()/lang live.
+  function applyLangStatic() {
+    document.documentElement.dataset.lang = lang;
+    document.getElementById("lang-toggle-label").textContent = tr("lang_toggle");
+    applyThemeLabel();
+    langToggleEl.setAttribute("aria-label", tr("lang_toggle"));
+    yearSegEl.setAttribute("aria-label", tr("side_year_group"));
+    sheetTabsEl.setAttribute("aria-label", tr("nav_sheets"));
+    sheetTabs.forEach(b => { b.querySelector(".sheet-label").textContent = tr(SHEET_LABEL[b.dataset.sheet]); });
+    const viewerOpen = document.getElementById("img-viewer-open");
+    if (viewerOpen) viewerOpen.textContent = tr("open_new_tab");
+    const viewerDel = document.getElementById("img-viewer-del");
+    if (viewerDel) viewerDel.textContent = tr("delete");
+    const viewerClose = document.getElementById("img-viewer-close");
+    if (viewerClose) viewerClose.textContent = tr("close");
+    const viewer = document.getElementById("img-viewer");
+    if (viewer) viewer.setAttribute("aria-label", tr("view_image"));
+    const asOf = document.getElementById("as-of");
+    if (asOf) asOf.textContent = tr("footer_note", { d: `${today.getFullYear()}.${String(today.getMonth() + 1).padStart(2, "0")}.${String(today.getDate()).padStart(2, "0")}` });
+    const cardsLoading = document.getElementById("cards-grid-loading");
+    if (cardsLoading) cardsLoading.textContent = tr("loading");
+  }
+  function applyMain() {
+    const sheetName = tr(SHEET_LABEL[detailTab]);
+    document.title = selectedId && EV[selectedId] ? `${evName(EV[selectedId])} · ${sheetName} · OREON` : `${sheetName} · OREON`;
+    sheetTabs.forEach(b => {
+      const on = b.dataset.sheet === detailTab;
+      b.classList.toggle("active", on);
+      if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    });
+    // The deadline feed is the marketing team's to-do list, so it lives on their sheet only.
+    nextActionsEl.hidden = detailTab !== "checklist";
+    [detailEl, rgEl].forEach(el => { el.hidden = true; });
+    if (detailTab === "eblast") {
+      detailEl.innerHTML = "";
+      rgEl.hidden = false;
+      renderEblast();
+    } else if (selectedId !== null && EV[selectedId]) {
+      rgEl.innerHTML = "";
+      detailEl.hidden = false;
+      renderDetail(selectedId);
+    } else {
+      detailEl.innerHTML = "";
+      rgEl.hidden = false;
+      renderRegList();
+    }
+    if (!canWrite) applyReadOnly();
+  }
+  function applyReadOnly() {
+    mainPanelEl.querySelectorAll("input, select, textarea, .needs-write").forEach(el => { el.disabled = true; });
+  }
+  function renderMain() {
+    flushAll();
+    mainDirty = false;
+    applyMain();
+    applySide();
+    saveUiState();
+  }
+  function selectEvent(id, toggle, tab) {
+    selectedId = toggle && selectedId === id ? null : id;
+    if (tab && selectedId) detailTab = tab;
+    renderMain();
+    scrollToContent();
+  }
+
+  // Scroll back only when the reader is already below where the content starts, so a newly
+  // opened detail view begins right at the top.
+  function scrollToContent() {
+    const top = Math.max(0, Math.round(sheetBarEl.parentElement.getBoundingClientRect().top + window.scrollY));
+    if (window.scrollY > top) window.scrollTo(0, top);
+  }
+
+  // ---------- Events: navigation ----------
+  // Theme and language toggles live at the screen's top-right: the sheet bar's right end on wide
+  // screens, the list header's right end once the list stacks above the workspace.
+  const stackedMq = window.matchMedia("(max-width: 1020px)");
+  function placeLangToggle() {
+    const home = stackedMq.matches ? document.querySelector(".side-panel-head") : sheetBarEl;
+    if (topToolsEl.parentElement !== home) home.appendChild(topToolsEl);
+  }
+  // Light or dark is a per-viewer preference, like the language; dark is the default look.
+  const THEME_KEY = "expo-theme";
+  function currentTheme() { return document.documentElement.dataset.theme === "light" ? "light" : "dark"; }
+  function applyThemeLabel() {
+    const label = tr(currentTheme() === "light" ? "theme_to_dark" : "theme_to_light");
+    themeToggleEl.setAttribute("aria-label", label);
+    themeToggleEl.title = label;
+  }
+  themeToggleEl.addEventListener("click", () => {
+    const next = currentTheme() === "light" ? "dark" : "light";
+    if (next === "light") document.documentElement.dataset.theme = "light";
+    else delete document.documentElement.dataset.theme;
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    applyThemeLabel();
+  });
+  placeLangToggle();
+  stackedMq.addEventListener("change", placeLangToggle);
+  langToggleEl.addEventListener("click", () => {
+    lang = lang === "ko" ? "en" : "ko";
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+    renderAll();
+  });
+  // Switching sheets keeps the selected exhibition, so each team jumps straight to its own view of it.
+  sheetTabsEl.addEventListener("click", ev => {
+    const btn = ev.target.closest(".sheet-tab");
+    if (!btn || btn.dataset.sheet === detailTab) return;
+    detailTab = btn.dataset.sheet;
+    regAddOpen = false;
+    renderMain();
+    scrollToContent();
+  });
+  // A soft shadow under the bar only once content scrolls beneath it.
+  let stuckRaf = 0;
+  function updateStuck() {
+    stuckRaf = 0;
+    sheetBarEl.classList.toggle("stuck", window.scrollY > 0 && sheetBarEl.getBoundingClientRect().top <= 0.5);
+  }
+  window.addEventListener("scroll", () => { if (!stuckRaf) stuckRaf = requestAnimationFrame(updateStuck); }, { passive: true });
+  function onActivate(container, selector, toggle, tab) {
+    container.addEventListener("click", ev => {
+      const el = ev.target.closest(selector);
+      if (el) selectEvent(el.dataset.event, toggle, tab);
+    });
+    container.addEventListener("keydown", ev => {
+      if (ev.key !== "Enter" && ev.key !== " ") return;
+      const el = ev.target.closest(selector);
+      if (!el) return;
+      ev.preventDefault();
+      selectEvent(el.dataset.event, toggle, tab);
+    });
+  }
+  onActivate(sideListEl, ".side-item", true);
+  onActivate(nextActionsEl, ".next-action-row", false, "checklist");
+  nextActionsEl.addEventListener("click", ev => {
+    if (!ev.target.closest(".next-toggle")) return;
+    nextCollapsed = !nextCollapsed;
+    try { localStorage.setItem(NEXT_KEY, nextCollapsed ? "1" : "0"); } catch (e) {}
+    applyNextCollapsed();
+  });
+  yearSegEl.addEventListener("click", ev => {
+    const btn = ev.target.closest(".seg-btn");
+    if (!btn) return;
+    filterState.year = btn.dataset.value;
+    renderYearTabs();
+    applySide();
+    renderMain();
+  });
+
+  // ---------- Events: edits ----------
+  mainPanelEl.addEventListener("change", function (ev) {
+    const t = ev.target;
+    if (t.matches(".img-file")) {
+      uploadImages(t.dataset.event, t.dataset.task, t.files);
+      t.value = "";
+      return;
+    }
+    if (t.matches(".logo-file")) {
+      uploadLogo(t.dataset.event, t.files && t.files[0], t.closest(".logo-pick"));
+      t.value = "";
+      return;
+    }
+    if (t.matches(".rg-field")) {
+      const e = EV[selectedId];
+      if (!e) return;
+      setEventField(e, t);
+      saveEvent(e);
+      afterEventEdit(e);
+      return;
+    }
+    const input = t.closest(".task-input");
+    if (!input) return;
+    const id = input.dataset.event;
+    const m = mkForWrite(id);
+    if (input.checked) m.checks[input.dataset.task] = true; else delete m.checks[input.dataset.task];
+    saveMk(id);
+    refreshSummary();
+    renderMain();
+  });
+
+  function setEventField(e, el) {
+    const key = el.dataset.field;
+    if (["boothW", "boothD", "boothSqm"].includes(key)) e[key] = num(el.value);
+    else if (["start", "end", "boothDue"].includes(key)) e[key] = isoOk(el.value) ? el.value : "";
+    else e[key] = el.value;
+  }
+  function afterEventEdit(e) {
+    refreshDetailHeader(e);
+    ["site", "link"].forEach(k => {
+      const open = document.getElementById(`rg-${k}-open`);
+      if (!open) return;
+      const u = safeUrl(e[k]);
+      open.hidden = !u;
+      if (u) open.href = u;
+    });
+    const sqm = document.getElementById("rg-boothSqm");
+    if (sqm) sqm.placeholder = e.boothW && e.boothD ? tr("auto_calc_value", { n: Math.round(e.boothW * e.boothD * 10) / 10 }) : tr("auto_calc_wd");
+    refreshSummary();
+  }
+
+  const TYPE_DELAY = 700;
+  mainPanelEl.addEventListener("input", function (ev) {
+    const t = ev.target;
+    if (t.matches(".detail-note")) {
+      mkForWrite(t.dataset.event).note = t.value;
+      saveMk(t.dataset.event, TYPE_DELAY);
+    } else if (t.matches('.rg-field[type="text"], .rg-field[type="number"], textarea.rg-field')) {
+      const e = EV[selectedId];
+      if (!e) return;
+      setEventField(e, t);
+      saveEvent(e, TYPE_DELAY);
+      afterEventEdit(e);
+    }
+  });
+
+  function refreshLineup(e) {
+    const chips = document.getElementById("lineup-chips");
+    if (chips) chips.innerHTML = lineupChipsHtml(e.lineup);
+    if (!canWrite) applyReadOnly();
+  }
+  function addLineupItem(input) {
+    const e = EV[input.dataset.event];
+    if (!e) return;
+    const names = input.value.split(",").map(s => s.trim()).filter(Boolean);
+    if (!names.length) return;
+    names.forEach(n => { if (!e.lineup.includes(n)) e.lineup.push(n); });
+    input.value = "";
+    refreshLineup(e);
+    saveEvent(e);
+    afterEventEdit(e);
+  }
+  mainPanelEl.addEventListener("keydown", function (ev) {
+    const input = ev.target.closest(".chip-input");
+    if (!input) return;
+    if (ev.isComposing || ev.keyCode === 229) return;
+    if (ev.key === "Enter" || ev.key === ",") {
+      ev.preventDefault();
+      addLineupItem(input);
+    } else if (ev.key === "Backspace" && !input.value) {
+      const e = EV[input.dataset.event];
+      if (!e || !e.lineup.length) return;
+      e.lineup = e.lineup.slice(0, -1);
+      refreshLineup(e);
+      saveEvent(e);
+      afterEventEdit(e);
+    }
+  });
+
+  function armDelete(btn, label) {
+    if (btn.classList.contains("armed")) return true;
+    btn.classList.add("armed");
+    const original = btn.textContent;
+    btn.textContent = label;
+    setTimeout(() => { if (btn.isConnected) { btn.classList.remove("armed"); btn.textContent = original; } }, 3000);
+    return false;
+  }
+  function focusField(id) {
+    const el = document.getElementById(id);
+    if (el) { el.scrollIntoView({ block: "center" }); el.focus(); }
+  }
+
+  mainPanelEl.addEventListener("click", function (ev) {
+    const t = ev.target;
+    const thumb = t.closest(".img-thumb[data-img]");
+    if (thumb) { openViewer(thumb.dataset.event, thumb.dataset.task, thumb.dataset.img); return; }
+    const lineupRemove = t.closest(".lineup-remove");
+    if (lineupRemove) {
+      const input = document.getElementById("booth-lineup-input");
+      const e = EV[input.dataset.event];
+      if (!e) return;
+      e.lineup = e.lineup.filter((_, i) => i !== Number(lineupRemove.dataset.index));
+      refreshLineup(e);
+      input.focus();
+      saveEvent(e);
+      afterEventEdit(e);
+      return;
+    }
+    handleMainClick(t);
+  });
+
+  // 전시·학회: list ↔ detail, registering, archiving.
+  function handleMainClick(t) {
+    const yearBtn = t.closest(".rg-year-seg .seg-btn");
+    if (yearBtn) {
+      filterState.year = yearBtn.dataset.year;
+      renderYearTabs();
+      applySide();
+      renderMain();
+      return;
+    }
+    const logoRemove = t.closest(".logo-remove");
+    if (logoRemove) {
+      const e = EV[logoRemove.dataset.event];
+      if (!e || !canWrite) return;
+      e.logo = "";
+      saveEvent(e);
+      refreshSummary();
+      renderMain();
+      return;
+    }
+    const ebOpen = t.closest(".eb-open");
+    if (ebOpen) { selectEvent(ebOpen.dataset.eb, false); return; }
+    const endedToggle = t.closest(".rg-ended-toggle");
+    if (endedToggle) {
+      endedOpen = !endedOpen;
+      endedToggle.setAttribute("aria-expanded", String(endedOpen));
+      document.getElementById("rg-ended").hidden = !endedOpen;
+      saveUiState();
+      return;
+    }
+    const open = t.closest(".rg-row");
+    if (open) { selectEvent(open.dataset.open, false); return; }
+    if (t.closest(".rg-back")) { selectedId = null; renderMain(); return; }
+    if (t.closest(".rg-add-open")) {
+      regAddOpen = true;
+      renderMain();
+      focusField("rg-new-name");
+      return;
+    }
+    if (t.closest(".rg-add-cancel")) { regAddOpen = false; renderMain(); return; }
+    const restore = t.closest(".rg-restore");
+    if (restore) {
+      const e = EV[restore.dataset.id];
+      if (!e) return;
+      e.archived = false;
+      saveEvent(e);
+      refreshSummary();
+      renderMain();
+      return;
+    }
+    const archive = t.closest(".rg-archive");
+    if (archive) {
+      if (!armDelete(archive, tr("confirm_archive_once_more"))) return;
+      const e = EV[selectedId];
+      if (!e) return;
+      e.archived = true;
+      saveEvent(e);
+      selectedId = null;
+      refreshSummary();
+      renderMain();
+    }
+  }
+  mainPanelEl.addEventListener("submit", function (ev) {
+    if (!ev.target.matches("#rg-add-form")) return;
+    ev.preventDefault();
+    if (!canWrite) return;
+    const val = id => document.getElementById(id).value;
+    const name = val("rg-new-name").trim();
+    const errEl = document.getElementById("rg-add-error");
+    if (!name) { errEl.textContent = tr("name_required"); errEl.hidden = false; focusField("rg-new-name"); return; }
+    let start = val("rg-new-start");
+    let end = val("rg-new-end");
+    if (start && end && end < start) { errEl.textContent = tr("end_before_start"); errEl.hidden = false; return; }
+    if (start && !end) end = start;
+    const e = normEvent(newDocId("events"), {
+      name: name, kind: val("rg-new-kind"), location: val("rg-new-location"), start: start, end: end,
+      status: "review", order: Date.now()
+    });
+    EV[e.id] = e;
+    saveEvent(e);
+    regAddOpen = false;
+    selectedId = e.id;
+    detailTab = "info";
+    if (e.start && filterState.year !== "all" && e.start.slice(0, 4) !== filterState.year) filterState.year = e.start.slice(0, 4);
+    refreshSummary();
+    renderMain();
+    focusField("rg-country");
+  });
+
+  // Commit pending typing when leaving a field, and let the main panel catch up with remote changes.
+  mainPanelEl.addEventListener("focusout", function (ev) {
+    if (ev.target.matches(".chip-input") && ev.target.value.trim()) addLineupItem(ev.target);
+    flushAll();
+    setTimeout(() => {
+      if (mainDirty && !isEditingText()) { mainDirty = false; applyMain(); }
+    }, 180);
+  });
+  // An image whose asset is gone (or not reachable here) shows a placeholder instead of a broken icon.
+  mainPanelEl.addEventListener("error", ev => {
+    if (ev.target.matches && ev.target.matches(".img-thumb img")) ev.target.closest(".img-thumb").classList.add("is-broken");
+  }, true);
+  // A logo that can't load falls back to the exhibition's initials.
+  [mainPanelEl, sideListEl].forEach(el => el.addEventListener("error", ev => {
+    if (ev.target.matches && ev.target.matches(".ev-logo img")) ev.target.closest(".ev-logo").classList.add("is-broken");
+  }, true));
+  viewerImg.addEventListener("error", () => { viewerEl.classList.add("is-broken"); });
+  viewerImg.addEventListener("load", () => { viewerEl.classList.remove("is-broken"); });
+  mainPanelEl.addEventListener("dragover", ev => {
+    const zone = ev.target.closest(".task-images[data-drop]");
+    if (!zone || !ev.dataTransfer || !Array.from(ev.dataTransfer.types || []).includes("Files")) return;
+    ev.preventDefault();
+    zone.classList.add("is-drop");
+  });
+  mainPanelEl.addEventListener("dragleave", ev => {
+    const zone = ev.target.closest(".task-images[data-drop]");
+    if (zone && !zone.contains(ev.relatedTarget)) zone.classList.remove("is-drop");
+  });
+  mainPanelEl.addEventListener("drop", ev => {
+    const zone = ev.target.closest(".task-images[data-drop]");
+    if (!zone) return;
+    ev.preventDefault();
+    zone.classList.remove("is-drop");
+    uploadImages(zone.dataset.event, zone.dataset.task, ev.dataTransfer.files);
+  });
+  window.addEventListener("pagehide", flushAll);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushAll(); });
+
+  // ---------- Start ----------
+  renderLoading();
+  (async () => {
+    const use = name => (window.claude && typeof window.claude.use === "function")
+      ? window.claude.use(name).catch(() => null) : Promise.resolve(null);
+    const [db, user, assets] = await Promise.all([use("db"), use("user"), use("assets")]);
+    dbApi = db;
+    userApi = user;
+    assetsApi = assets;
+    dbResolved = true;
+    if (userApi) {
+      try {
+        myId = await userApi.id();
+        if (await userApi.can("data.write") === false) setReadOnly();
+      } catch (e) {}
+    }
+    if (!dbApi) {
+      offline = true;
+      canWrite = false;
+      loaded.events = loaded.marketing = true;
+      showNotice(tr("connect_failed"));
+      renderAll();
+      return;
+    }
+    watch("events", EV, normEvent);
+    watch("marketing", MK, (id, d) => normMk(d));
+    updateSaveStatus();
+  })();
+})();
+</script>
+
+</body></html>
